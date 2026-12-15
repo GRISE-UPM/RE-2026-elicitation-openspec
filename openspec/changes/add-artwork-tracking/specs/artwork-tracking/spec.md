@@ -26,13 +26,13 @@ The system SHALL record, for every artwork, the date and the place where it was 
 - **THEN** the system shows that date and place as the artwork's last sighting
 
 ### Requirement: Location history of each artwork
-The system SHALL keep the history of the locations of every artwork, so that previous locations are not lost when the current location changes.
+The system SHALL keep the list of past locations of every artwork, with the date on which each one started, so that previous locations are not lost when the current location changes.
 
 #### Scenario: Location changes
 - **GIVEN** an artwork is at location A
 - **WHEN** its location changes to B
 - **THEN** the current location is B
-- **AND** the artwork's history shows that it was at A before
+- **AND** the artwork's location history shows that it was at A before, and since when
 
 ### Requirement: Availability check on a new loan request
 The system SHALL tell the registrar, when a loan request for an artwork is registered, whether that artwork is already committed to another loan.

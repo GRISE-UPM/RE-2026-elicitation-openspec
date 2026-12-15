@@ -19,6 +19,10 @@ The registrar of the Riverside Regional Museum loses track of which artwork is w
 ### Modified Capabilities
 <!-- None: greenfield project. -->
 
+## Open points (to clarify in interview 2)
+
+- Elena mentioned the artworks' "histories". It is not yet clear whether this means only past locations or also previous loans and conservation work. This change covers past locations only.
+
 ## Impact
 
 New system; no existing code or specs are affected. The `loan-lifecycle` capability (separate change) will rely on this capability to know whether an artwork is already on loan.
