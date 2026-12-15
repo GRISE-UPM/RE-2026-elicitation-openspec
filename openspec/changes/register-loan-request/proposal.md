@@ -13,9 +13,11 @@ The registrar's office needs to record artwork loan requests and consult the inf
 ## Capabilities
 
 ### New Capabilities
+
 - `loan-request-management`: Registers and provides access to the required information for artwork loan requests.
 
 ### Modified Capabilities
+
 - None.
 
 ## Impact
