@@ -18,6 +18,13 @@ The registrar organises loans of the museum's artworks to other museums and foun
 ### Modified Capabilities
 <!-- None. -->
 
+## Open points (to clarify in interview 2)
+
+- Elena did not say whether one loan can include several artworks; "one or more" is an assumption to confirm.
+- Who approves a loan (step "approval") is not known yet. Elena only mentioned "the committee" for extensions.
+- Elena listed the steps in order but did not say whether a step can ever be skipped (e.g. insurance arranged by the borrower).
+- What happens when a request is rejected or a loan is cancelled was not discussed.
+
 ## Impact
 
 New capability. It uses `artwork-tracking` to check whether a requested artwork is already committed to another loan.

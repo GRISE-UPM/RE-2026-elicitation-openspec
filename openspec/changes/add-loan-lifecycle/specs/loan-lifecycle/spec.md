@@ -34,9 +34,9 @@ The system SHALL show, for every loan, the step it is in.
 - **THEN** the system shows its current step and the steps already completed
 
 ### Requirement: Loans in progress
-The system SHALL list all the loans that have not yet reached the end of the step "return", with their borrowing institution and current step.
+The system SHALL list all the loans whose step "return" has not been completed, with their borrowing institution, requested artworks and current step.
 
 #### Scenario: Several loans at the same time
 - **GIVEN** three loans are in progress in different steps
 - **WHEN** the registrar asks for the loans in progress
-- **THEN** the system lists the three loans with their borrowing institutions and current steps
+- **THEN** the system lists the three loans with their borrowing institutions, artworks and current steps
