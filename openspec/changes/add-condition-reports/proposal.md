@@ -6,7 +6,7 @@ Before an artwork leaves on loan a condition report is made, and when the artwor
 
 ## What Changes
 
-- A condition report is recorded for the artworks of a loan before they leave.
+- A condition report is recorded for each artwork of a loan before it leaves.
 - When the artworks come back, the conservator records the result of comparing them with the report made before they left.
 
 ## Capabilities
@@ -16,6 +16,11 @@ Before an artwork leaves on loan a condition report is made, and when the artwor
 
 ### Modified Capabilities
 <!-- None. -->
+
+## Open points (to clarify in interview 2)
+
+- Who writes the condition report before departure (the conservator or the registrar) and what it contains.
+- What happens when the comparison on return shows damage (who is informed, insurance claim, etc.).
 
 ## Impact
 

@@ -7,12 +7,17 @@ Records the condition of loaned artworks before they leave the museum and the co
 ## ADDED Requirements
 
 ### Requirement: Condition report before departure
-The system SHALL let the registrar record a condition report for the artworks of a loan before they leave the museum.
+The system SHALL keep one condition report for each artwork of a loan, recorded before the artwork leaves the museum.
 
 #### Scenario: Report recorded before shipment
 - **GIVEN** a loan is in the step "condition report"
-- **WHEN** the condition report is recorded for the loan
-- **THEN** the report is kept with the loan and the step "condition report" can be completed
+- **WHEN** a condition report has been recorded for every artwork of the loan
+- **THEN** the reports are kept with the loan and the step "condition report" can be completed
+
+#### Scenario: Missing report
+- **GIVEN** a loan of two artworks has a condition report for only one of them
+- **WHEN** the registrar tries to complete the step "condition report"
+- **THEN** the system refuses and names the artwork without a report
 
 ### Requirement: Comparison on return
 The system SHALL let the conservator record, when the artworks of a loan come back, the result of comparing them with the condition report made before they left.
