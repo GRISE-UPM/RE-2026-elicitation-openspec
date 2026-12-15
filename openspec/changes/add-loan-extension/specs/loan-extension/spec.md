@@ -36,3 +36,9 @@ The system SHALL change a loan's return date only after the committee has approv
 - **GIVEN** a loan has a pending extension request
 - **WHEN** the registrar records the committee's approval
 - **THEN** the loan's return date becomes the new date requested
+
+#### Scenario: Committee rejects
+- **GIVEN** a loan has a pending extension request
+- **WHEN** the registrar records that the committee has rejected it
+- **THEN** the loan keeps its current return date
+- **AND** the rejected request does not count as the loan's one extension
