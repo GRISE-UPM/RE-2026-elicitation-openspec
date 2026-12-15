@@ -36,10 +36,10 @@ The system SHALL require insurance before departure for works worth 10,000 euros
 
 ### Requirement: Costs of the loan
 
-The system SHALL charge the borrower only the handling fee, and SHALL record the costs of insurance and transport as paid by the museum.
+The system SHALL charge the borrower the handling fee, and SHALL record the cost of transport as paid by the museum.
 
 #### Scenario: Costs shared out
 
 - **WHEN** the registrar's office records the costs of a loan
-- **THEN** the borrower's charge contains only the handling fee
-- **AND** insurance and transport are recorded as costs of the museum
+- **THEN** the handling fee is charged to the borrower
+- **AND** transport is recorded as a cost of the museum
