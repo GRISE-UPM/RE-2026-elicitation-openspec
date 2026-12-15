@@ -36,17 +36,18 @@ The system SHALL accept loan requests only from museums, foundations and public 
 
 ### Requirement: Minimum notice
 
-The system SHALL accept a request only if it was received at least 30 days before the opening of the exhibition.
+Requests MUST be received at least 30 days before the opening of the exhibition. The system SHALL mark a request received later as late and SHALL leave the decision on it to the head of the registrar's office.
 
 #### Scenario: Exactly 30 days before
 
 - **WHEN** a request is received 30 days before the opening
-- **THEN** the system accepts the date of the request
+- **THEN** the system records the request as received in time
 
 #### Scenario: Less than 30 days before
 
 - **WHEN** a request is received 29 days before the opening
-- **THEN** the system refuses the request because it arrived too late
+- **THEN** the system marks the request as late
+- **AND** it asks the head of the registrar's office to decide whether to consider it
 
 ### Requirement: Single loan record
 

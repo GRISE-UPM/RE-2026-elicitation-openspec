@@ -8,7 +8,7 @@ Loans are handled today with paper files, spreadsheets and emails. The registrar
 
 - Register each request with the work's title, the artist and the requesting institution.
 - Accept requests only from museums, foundations and public institutions.
-- Accept requests only when they arrive at least 30 days before the opening.
+- Check that requests arrive at least 30 days before the opening, and leave late ones to the head of the registrar's office.
 - Keep the information and documents of a loan together in one record.
 
 ## Capabilities
@@ -28,5 +28,5 @@ New system; there is no existing code or specification.
 ## Open Questions
 
 - What other data must a request include? The opening date is assumed, because the 30-day rule cannot be checked without it.
-- What happens to a request that arrives late: is it always refused, or can someone make an exception?
+- What happens to a request that arrives late? Elena did not say. It is assumed that she decides, instead of the system refusing it.
 - How does the office check that an institution is legitimate?
