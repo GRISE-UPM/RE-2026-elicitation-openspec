@@ -12,9 +12,11 @@ The museum needs to validate artwork loan requests against the stated arrival de
 ## Capabilities
 
 ### New Capabilities
+
 - None.
 
 ### Modified Capabilities
+
 - `loan-request-management`: Add loan request deadline and borrower eligibility validation requirements.
 
 ## Impact
