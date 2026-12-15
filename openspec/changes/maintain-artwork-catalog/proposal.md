@@ -18,5 +18,5 @@ Loan decisions need a reliable record of the artworks the museum can lend. Elena
 
 ## Impact
 
-- Adds a new artwork-catalog capability; the repository currently has no existing capability specs or application code.
+- Adds a new artwork-catalog capability.
 - Affects loan approval eligibility by requiring a corresponding catalog record. No external API or system integration was identified for this change.
