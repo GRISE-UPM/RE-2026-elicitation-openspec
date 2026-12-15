@@ -8,7 +8,7 @@ Keeping track of the paperwork of each loan is one of the registrar's main heada
 
 - The registrar can attach the documents of each loan (for example, the loan agreement and the insurance documents) to that loan.
 - The registrar can find all the documents of a loan quickly, starting from the loan, the borrowing institution or an artwork.
-- A loan cannot move to shipment while any of its artworks has no insurance document attached.
+- The system points out the loans that have artworks without an insurance document, so that the registrar can make sure they are properly insured.
 
 ## Capabilities
 
@@ -17,6 +17,12 @@ Keeping track of the paperwork of each loan is one of the registrar's main heada
 
 ### Modified Capabilities
 <!-- None. -->
+
+## Open points (to clarify in interview 2)
+
+- Elena did not say that the lack of insurance must block a shipment; the first draft of this change assumed it, and the review replaced it with a warning. To confirm.
+- Who arranges the insurance (the museum or the borrower) and what "properly insured" means are not known yet.
+- The full list of documents of a loan is not known yet; only the loan agreement, the insurance and the condition report have been mentioned.
 
 ## Impact
 

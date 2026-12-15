@@ -21,10 +21,10 @@ The system SHALL show all the documents of a loan when the registrar opens the l
 - **WHEN** the registrar searches by that artwork
 - **THEN** the system shows the loan and its documents, including the insurance document
 
-### Requirement: Insurance before shipment
-The system SHALL NOT let a loan move to the step "shipment" while any of its artworks has no insurance document attached.
+### Requirement: Loans with artworks without insurance
+The system SHALL point out to the registrar every loan in progress that has at least one artwork without an insurance document attached.
 
 #### Scenario: Artwork without insurance
 - **GIVEN** a loan of two artworks has an insurance document for only one of them
-- **WHEN** the registrar tries to move the loan to "shipment"
-- **THEN** the system refuses and names the artwork without insurance
+- **WHEN** the registrar opens the loan or the list of loans in progress
+- **THEN** the system warns that the loan has an artwork without insurance and names that artwork
