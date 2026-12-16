@@ -14,7 +14,7 @@ The system SHALL limit the initial duration of an approved outgoing artwork loan
 - **THEN** the system rejects the loan period and requires an initial duration of no more than 3 calendar months
 
 ### Requirement: Loan insurance and transport requirements
-The system SHALL require wall-to-wall insurance coverage for the loan period and SHALL record that transport is arranged and paid for by the borrowing institution.
+The system SHALL require wall-to-wall insurance coverage for the loan period and SHALL record that transport is arranged by the borrowing institution.
 
 #### Scenario: Required obligations are recorded
 - **WHEN** authorized staff activate an approved loan with wall-to-wall insurance and borrower-arranged transport recorded
