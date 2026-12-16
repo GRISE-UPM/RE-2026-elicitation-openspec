@@ -43,3 +43,4 @@ No existing software or data is present in the repository, so no migration or ro
 - Is there a deadline for requesting an extension? Elena's answers were uncertain or contradictory.
 - Who approves the loan itself, separate from the committee approval for an extension?
 - What event starts the borrower's 24-hour damage-reporting period, and how are late-fee days counted?
+- What transport or packaging requirements apply to artworks valued at or below EUR 200,000?

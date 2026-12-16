@@ -6,12 +6,13 @@
 - [ ] 1.2 Define role-specific permissions and role membership ownership, plus simultaneous edit and conflict behavior; update the access spec and verify each role and concurrency case is covered
 - [ ] 1.3 Define required reports, formats, and representative usability tasks and criteria; update the records and access specs and verify the resulting report and usability scenarios are testable
 - [ ] 1.4 Confirm whether historical loans or documents must be imported and document the agreed scope and ownership; verify the migration decision is recorded before implementation
+- [ ] 1.5 Confirm which date and insurance comparisons the system must perform and whether inconsistencies are presented for review, warned about, or prevented; update the proposal, spec, and design and verify no unconfirmed response is specified
 
 ## 2. Implement loan history, documents, and reports
 
 - [ ] 2.1 Implement persistent loan history and document attachment and retrieval for agreements, condition reports, shipment details, and return information; verify automated tests cover each document type and history retrieval, and document staff usage
 - [ ] 2.2 Implement preparation of the agreed reports from loan information; verify automated tests cover each report's required data and document the report workflow
-- [ ] 2.3 Implement date and insurance consistency checks against the agreed loan lifecycle rules; verify automated tests cover inconsistent and consistent loan dates and insurance coverage, and document the checks and warnings
+- [ ] 2.3 Implement the confirmed date and insurance review behavior; verify automated tests cover the agreed comparisons and responses, and document how staff review this information
 
 ## 3. Implement access and concurrent use
 

@@ -60,10 +60,6 @@ The system SHALL require artworks valued above EUR 200,000 to travel in custom c
 - **WHEN** an artwork valued above EUR 200,000 is prepared for transport
 - **THEN** the system identifies a custom climate-controlled crate as required
 
-#### Scenario: Artwork is at or below the crate threshold
-- **WHEN** an artwork valued at or below EUR 200,000 is prepared for transport
-- **THEN** the system does not require a custom climate-controlled crate on the basis of this threshold
-
 ### Requirement: Record a pre-departure condition report
 The system SHALL support recording an artwork condition report before the artwork departs for a loan.
 
@@ -92,16 +88,12 @@ The system SHALL support the conservator comparing the returned artwork's condit
 - **WHEN** the conservator assesses an artwork returned from a loan
 - **THEN** the system presents the pre-departure condition report and records the conservator's comparison
 
-### Requirement: Record borrower damage reports within 24 hours
-The system SHALL support recording borrower damage reports and whether each report was made within 24 hours of the damage.
+### Requirement: Record borrower damage reports
+The system SHALL support recording borrower reports of artwork damage in relation to the stated 24-hour reporting requirement.
 
-#### Scenario: Damage is reported within 24 hours
-- **WHEN** a borrower reports damage within 24 hours of the damage
-- **THEN** the system records the report as within the reporting period
-
-#### Scenario: Damage is reported after 24 hours
-- **WHEN** a borrower reports damage more than 24 hours after the damage
-- **THEN** the system records the report as outside the reporting period
+#### Scenario: Borrower reports damage
+- **WHEN** a borrower reports damage to an artwork on loan
+- **THEN** the system records the report against the loan
 
 ### Requirement: Assess fees for late returns
 The system SHALL assess a fee of EUR 100 for each day an artwork is returned after its agreed return date.

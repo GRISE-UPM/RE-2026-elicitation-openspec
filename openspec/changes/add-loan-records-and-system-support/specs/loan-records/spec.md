@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Keeps a complete, retrievable history of artwork loans and their supporting information so staff can review loan activity, prepare reports, and catch inconsistent insurance or date data.
+Keeps a complete, retrievable history of artwork loans and their supporting information so staff can review loan activity, prepare reports, and review related date and insurance information.
 
 ## ADDED Requirements
 
@@ -27,24 +27,16 @@ The system SHALL support preparing reports using recorded loan information.
 - **WHEN** an authorised user prepares a report from loan information
 - **THEN** the system provides the recorded information for inclusion in the report
 
-### Requirement: Flag inconsistent loan dates
-The system SHALL check loan dates for inconsistencies with recorded loan information and confirmed applicable loan duration rules.
+### Requirement: Present loan dates for review
+The system SHALL make recorded loan dates and related extension information available together for review.
 
-#### Scenario: Loan dates conflict with confirmed duration rules
-- **WHEN** a user records loan dates that conflict with the confirmed applicable loan duration rules
-- **THEN** the system flags the date inconsistency for correction or review
+#### Scenario: Staff review loan dates
+- **WHEN** an authorised user reviews dates for a loan
+- **THEN** the system presents the recorded loan dates and related extension information together
 
-#### Scenario: Loan dates are consistent with confirmed duration rules
-- **WHEN** a user records loan dates that are consistent with the confirmed applicable loan duration rules
-- **THEN** the system does not flag a duration inconsistency
+### Requirement: Present insurance dates for review
+The system SHALL make recorded insurance coverage dates and the artwork's departure and return dates available together for review.
 
-### Requirement: Flag insurance coverage gaps
-The system SHALL check recorded insurance dates against the artwork's departure and return dates and flag coverage that does not span the full period.
-
-#### Scenario: Insurance dates do not cover the loan period
-- **WHEN** recorded insurance coverage starts after departure or ends before the artwork returns to the gallery
-- **THEN** the system flags an insurance coverage gap
-
-#### Scenario: Insurance dates cover the loan period
-- **WHEN** recorded insurance coverage spans from departure through return to the gallery
-- **THEN** the system does not flag an insurance coverage gap
+#### Scenario: Staff review insurance dates
+- **WHEN** an authorised user reviews insurance coverage for an artwork on loan
+- **THEN** the system presents the coverage dates with the departure and return dates for comparison

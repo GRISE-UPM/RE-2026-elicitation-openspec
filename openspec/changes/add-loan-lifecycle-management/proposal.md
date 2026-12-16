@@ -34,5 +34,6 @@ This adds a new requirements capability. The repository has no implementation, A
 - Is there a deadline for requesting an extension? Elena's answers were uncertain or contradictory; no extension request deadline is specified as a system rule here.
 - Who approves the loan itself, separate from the confirmed committee approval required for an extension?
 - What event starts the borrower's 24-hour damage-reporting period?
+- What transport or packaging requirements apply to artworks valued at or below EUR 200,000?
 - How are late-fee days counted, including partial days and the applicable time zone?
 - What information and evidence must the agreement, insurance assessment, shipment record, and return record contain?
