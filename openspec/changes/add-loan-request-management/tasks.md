@@ -2,7 +2,7 @@
 
 ## 1. Confirm domain rules before implementation
 
-- [ ] 1.1 Elicit the request fields and intake method, priority and urgency rules, approval roles and outcomes, reminder timing and recipients, and regional authorisation steps; verify the answers are captured in updated, reviewed spec and design artifacts before implementation begins
+- [ ] 1.1 Elicit the request fields and intake method, whether a minimum advance period applies (including the uncertain 30-day answer), priority and urgency rules, approval roles and outcomes, reminder timing and recipients, and regional authorisation steps; verify the answers are captured in reviewed artifacts, and that the 60-day current review duration is not treated as a system constraint, before implementation begins
 
 ## 2. Record and assign requests
 

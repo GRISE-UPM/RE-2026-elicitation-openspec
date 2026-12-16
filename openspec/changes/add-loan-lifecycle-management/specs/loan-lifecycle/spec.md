@@ -13,14 +13,14 @@ The system SHALL support preparing and maintaining a loan agreement for each app
 - **WHEN** an artwork loan is approved for lifecycle management
 - **THEN** the system supports recording the loan agreement associated with that loan
 
-### Requirement: Limit the initial loan duration
-The system SHALL prevent an approved loan from having an agreed duration longer than six months.
+### Requirement: Apply the six-month maximum loan duration
+The system SHALL apply a maximum loan duration of six months.
 
-#### Scenario: Loan term is within the maximum
+#### Scenario: Loan duration is within the maximum
 - **WHEN** a loan agreement specifies a duration of six months or less
 - **THEN** the system accepts the duration
 
-#### Scenario: Loan term exceeds the maximum
+#### Scenario: Loan duration exceeds the maximum
 - **WHEN** a loan agreement specifies a duration longer than six months
 - **THEN** the system does not accept that duration
 

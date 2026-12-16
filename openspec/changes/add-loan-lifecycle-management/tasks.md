@@ -2,12 +2,12 @@
 
 ## 1. Confirm time-based rules
 
-- [ ] 1.1 Confirm when the 24-hour damage-report period starts and how partial days, calendar days, and time zones affect extensions and late fees; update the affected spec scenarios and design, then verify the timing rules are explicit and consistent
+- [ ] 1.1 Clarify whether the six-month maximum includes an extension, whether an extension request deadline exists, when the 24-hour damage-report period starts, and how partial days and time zones affect late fees; update the affected proposal, spec, and design artifacts, then verify they express the confirmed rules without adding an unconfirmed deadline
 
 ## 2. Establish approved loan records and terms
 
 - [ ] 2.1 Implement lifecycle records for approved loans and their agreements; verify automated tests cover agreement creation and association with the approved loan, and document the agreement workflow
-- [ ] 2.2 Enforce the six-month initial term limit and the single extension of up to three months after committee approval; verify automated tests cover maximum, over-limit, unapproved, and repeat extension cases and document the term rules
+- [ ] 2.2 Enforce the six-month loan-duration maximum and the single extension of up to three months after committee approval, applying the clarified relationship between the maximum and extension; verify automated tests cover the confirmed duration limit and extension cases and document the term rules
 
 ## 3. Manage insurance and transport
 

@@ -28,14 +28,14 @@ The system SHALL support preparing reports using recorded loan information.
 - **THEN** the system provides the recorded information for inclusion in the report
 
 ### Requirement: Flag inconsistent loan dates
-The system SHALL check loan dates for inconsistencies with recorded loan information and applicable loan duration rules.
+The system SHALL check loan dates for inconsistencies with recorded loan information and confirmed applicable loan duration rules.
 
-#### Scenario: Loan dates conflict with the applicable duration
-- **WHEN** a user records loan dates that conflict with the applicable loan duration or extension
+#### Scenario: Loan dates conflict with confirmed duration rules
+- **WHEN** a user records loan dates that conflict with the confirmed applicable loan duration rules
 - **THEN** the system flags the date inconsistency for correction or review
 
-#### Scenario: Loan dates are consistent
-- **WHEN** a user records loan dates that are consistent with the applicable loan duration and extension
+#### Scenario: Loan dates are consistent with confirmed duration rules
+- **WHEN** a user records loan dates that are consistent with the confirmed applicable loan duration rules
 - **THEN** the system does not flag a duration inconsistency
 
 ### Requirement: Flag insurance coverage gaps

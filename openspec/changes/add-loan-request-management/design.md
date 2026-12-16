@@ -2,7 +2,7 @@
 
 ## Context
 
-See proposal.md for the motivation and specs/loan-requests/spec.md for the required behavior. The repository contains only the exercise README: there is no existing application, data model, integration, or deployment architecture to extend. Requests are currently received by email.
+See proposal.md for the motivation and specs/loan-requests/spec.md for the required behavior. The repository contains only the exercise README: there is no existing application, data model, integration, or deployment architecture to extend. Requests are currently received by email. The 60-day review duration is current process information, not a system constraint.
 
 ## Goals / Non-Goals
 

@@ -36,3 +36,10 @@ See proposal.md for the motivation and specs/loan-lifecycle/spec.md for required
 ## Migration Plan
 
 No existing software or data is present in the repository, so no migration or rollback sequence can be specified. If active loans must be entered at launch, define which agreement, insurance, condition, shipment, and location records are required for each one.
+
+## Open Questions
+
+- Does the six-month maximum loan duration include the committee-approved extension?
+- Is there a deadline for requesting an extension? Elena's answers were uncertain or contradictory.
+- Who approves the loan itself, separate from the committee approval for an extension?
+- What event starts the borrower's 24-hour damage-reporting period, and how are late-fee days counted?

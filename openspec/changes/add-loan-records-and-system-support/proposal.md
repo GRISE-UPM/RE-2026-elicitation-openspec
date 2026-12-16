@@ -27,3 +27,12 @@ None. The existing loan request and loan lifecycle changes are in flight, and th
 ## Impact
 
 This adds requirements for record keeping, access, and system coordination. The repository has no implementation, interfaces, or connected-system details. The specific data exchanged with external systems, role-specific permissions, concurrent editing behavior, report formats, and measurable usability criteria remain to be elicited.
+
+## Open Questions
+
+- For each connected system, what information and actions must be coordinated, in which direction, and through which supported interface?
+- What actions may each staff role perform, and how are role memberships maintained?
+- Can multiple users edit the same loan at once, and what should happen when their edits conflict?
+- Which reports are needed, who prepares them, and what formats and information must they contain?
+- Which common tasks define an easy-to-use system, and how will usability be assessed?
+- Are existing loan records or documents to be imported?
