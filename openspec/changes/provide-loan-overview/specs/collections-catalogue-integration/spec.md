@@ -15,7 +15,7 @@ The system SHALL obtain an availability result from the collections catalogue fo
 
 #### Scenario: Catalogue reports the artwork is unavailable
 - **WHEN** a loan request is submitted and the collections catalogue reports the requested artwork is unavailable
-- **THEN** the system rejects the request and identifies the unavailable artwork
+- **THEN** the system rejects the request
 
 #### Scenario: Catalogue cannot validate availability
 - **WHEN** a loan request is submitted and the system cannot obtain a valid availability result from the collections catalogue

@@ -2,7 +2,7 @@
 
 ## Why
 
-Registrar staff need one place to see every loan's current status and due date, and to consult related information held by the museum's collections catalogue and accounting system. An automatic catalogue availability check at request submission will help staff identify unavailable artworks earlier.
+Registrar staff need one place to see every loan's current status and due date, and to consult related information held by the museum's collections catalogue and accounting system.
 
 ## What Changes
 
