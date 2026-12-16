@@ -1,27 +1,41 @@
+
 # Proposal
 
 ## Why
 
-The registrar's office needs a consistent way to receive, record, review, and approve artwork loan requests while applying the stated timing and overlap rules.
+The Riverside Regional Museum's registrar's office needs a consistent way to record, review, and approve artwork loan requests while respecting submission deadlines and authorisation requirements.
 
 ## What Changes
 
-- Add loan request records that can arrive by email or online form.
-- Record exhibition details, requested artworks, requested borrowing dates, and submission timing.
-- Require requests to arrive at least 30 days before exhibition opening.
-- Support approximately 60-day review timing.
-- Require approval by the head of the registrar's office after checking required authorisation for taking artworks outside the region.
-- Reflect overlap priority based on closeness to the artwork's return date without inventing unresolved tie-breakers or other decision rules.
+- Support recording loan requests received by email or online form.
+- Maintain exhibition details, requested artworks, requested borrowing dates, and submission timing.
+- Check the minimum submission notice of 30 days before the exhibition opening.
+- Support the loan request review process, which normally takes approximately 60 days.
+- Require approval from the head of the registrar's office.
+- Support the verification of required authorisation for artworks leaving the region.
+- Identify overlapping requests and support the registrar in determining their priority.
 
 ## Capabilities
 
 ### New Capabilities
-- `loan-request-management`: Record and review loan requests, including timing, approval, authorisation checks, and overlap priority.
+
+- `loan-request-management`: Record, review, and approve loan requests, including submission deadlines, regional authorisation checks, and overlapping requests.
 
 ### Modified Capabilities
+
 - None.
+
+## Open Questions
+
+- How are requests submitted between 30 and 60 days before the exhibition opening handled?
+- Are requests received fewer than 30 days before opening automatically rejected?
+- Who obtains the authorisation for taking artworks outside the region?
+- What happens when the required authorisation has not yet been granted?
+- How is proximity to an artwork's return date calculated when prioritising overlapping requests?
+- How are requests with equal priority handled?
 
 ## Impact
 
 - Adds the `loan-request-management` OpenSpec capability and its requirements.
-- No implementation code or external systems are affected by this planning change.
+- Relates to the existing artwork-management and borrower-management capabilities.
+- No implementation code or external systems are affected by this specification change.

@@ -4,51 +4,72 @@
 
 Support recording, timing, review, approval, and overlap handling for artwork loan requests received by the registrar's office.
 
+
 ## ADDED Requirements
 
 ### Requirement: Loan requests capture exhibition and artwork details
-The system SHALL support loan requests received by email or online form and SHALL record exhibition details, requested artworks, and requested borrowing dates.
 
-#### Scenario: Request arrives by email
-- **WHEN** a loan request is received by email
-- **THEN** the system records the exhibition details, requested artworks, and requested borrowing dates
+The system SHALL support recording loan requests received by email or online form, including exhibition details, requested artworks, and requested borrowing dates.
 
-#### Scenario: Request arrives through an online form
-- **WHEN** a loan request is received through an online form
-- **THEN** the system records the exhibition details, requested artworks, and requested borrowing dates
+#### Scenario: Request received by email
 
-### Requirement: Loan requests meet the submission deadline
-The system SHALL require each loan request to arrive at least 30 days before the exhibition opening.
+- **WHEN** a loan request received by email is entered into the system
+- **THEN** the system SHALL store the exhibition details, requested artworks, and requested borrowing dates.
 
-#### Scenario: Request arrives early enough
-- **WHEN** a loan request arrives 30 or more days before exhibition opening
-- **THEN** the system accepts the request
+#### Scenario: Request received through an online form
 
-#### Scenario: Request arrives too late
-- **WHEN** a loan request arrives fewer than 30 days before exhibition opening
-- **THEN** the system does not accept the request
+- **WHEN** a loan request received through an online form is recorded
+- **THEN** the system SHALL store the exhibition details, requested artworks, and requested borrowing dates.
 
-### Requirement: Loan requests are reviewed for approximately 60 days
-The system SHALL support reviewing a loan request over an approximately 60-day period.
+### Requirement: Loan request submission deadline
 
-#### Scenario: Review period is recorded
-- **WHEN** a loan request enters review
-- **THEN** the system records an approximately 60-day review period
+The system SHALL check whether each loan request was received at least 30 days before the exhibition opening.
 
-### Requirement: Loan approval includes regional authorisation review
-Every loan SHALL require approval from the head of the registrar's office, who SHALL check the required authorisation for taking artworks outside the region.
+#### Scenario: Request meets the submission deadline
 
-#### Scenario: Approval with required authorisation
-- **WHEN** the head of the registrar's office has checked the required authorisation
-- **THEN** the head can approve the loan
+- **WHEN** a loan request is received at least 30 days before the exhibition opening
+- **THEN** the system SHALL identify the request as satisfying the submission deadline.
 
-### Requirement: Overlapping requests use artwork return-date priority
-When loan requests overlap, priority SHALL depend on which exhibition is closer to the artwork's return date.
+#### Scenario: Request misses the submission deadline
 
-#### Scenario: One overlapping exhibition is closer
-- **WHEN** overlapping requests concern the same artwork and one exhibition is closer to the artwork's return date
-- **THEN** that exhibition has priority
+- **WHEN** a loan request is received fewer than 30 days before the exhibition opening
+- **THEN** the system SHALL identify the request as not satisfying the submission deadline.
 
-#### Scenario: Overlap ambiguity remains unresolved
-- **WHEN** an overlap does not provide enough information to determine priority by closeness to the artwork's return date
-- **THEN** the system leaves the priority unresolved rather than applying an invented decision rule
+### Requirement: Loan request review
+
+The system SHALL support the registrar's office in managing the review of loan requests.
+
+The usual review duration is approximately 60 days. This duration is not a confirmed mandatory deadline.
+
+#### Scenario: Request under review
+
+- **WHEN** the registrar's office begins reviewing a loan request
+- **THEN** the system SHALL allow the request to be tracked as undergoing review.
+
+### Requirement: Loan approval and regional authorisation
+
+The system SHALL require approval from the head of the registrar's office for every loan. For loans involving the movement of artworks outside the region, the required authorisation SHALL be checked by the head of the registrar's office.
+
+#### Scenario: Loan awaiting approval
+
+- **WHEN** a loan has not been approved by the head of the registrar's office
+- **THEN** the system SHALL NOT consider the loan approved.
+
+#### Scenario: Artwork leaving the region
+
+- **WHEN** a proposed loan involves taking an artwork outside the region
+- **THEN** the system SHALL support the head of the registrar's office in checking the required authorisation.
+
+#### Scenario: Approval decision
+
+- **WHEN** the head of the registrar's office approves a loan
+- **THEN** the system SHALL record the approval decision.
+
+### Requirement: Overlapping loan requests
+
+The system SHALL support the registrar's office in identifying overlapping requests for the same artwork and assessing priority according to which exhibition is closer to the artwork's return date.
+
+#### Scenario: Overlapping requests for the same artwork
+
+- **WHEN** two loan requests concern the same artwork during overlapping periods
+- **THEN** the system SHALL identify the conflict and provide the relevant exhibition and artwork return dates for the registrar's decision.
