@@ -4,62 +4,83 @@
 
 Maintain loan lifecycle records, including dates, parties, artwork condition, status, extensions, and late-return charges.
 
+
 ## ADDED Requirements
 
 ### Requirement: Loan records contain lifecycle fields
-The system SHALL maintain loan records containing the start date, return date, borrower, artwork barcode, condition report, and status code that changes as the loan progresses.
 
-#### Scenario: Loan record is maintained
-- **WHEN** a loan record is created or updated
-- **THEN** the record includes the start date, return date, borrower, artwork barcode, condition report, and status code
+The system SHALL maintain loan records containing the start date, return date, borrower, artwork barcode, condition report, and current status code.
 
-#### Scenario: Loan progress changes status
-- **WHEN** the loan progresses through a lifecycle activity
-- **THEN** the loan status code changes
+#### Scenario: Recording a loan
 
-### Requirement: Initial loans last at most six months
-The system SHALL ensure the initial loan duration is at most six months.
+- **WHEN** a loan is recorded in the system
+- **THEN** the system SHALL maintain its start date, return date, borrower, artwork barcode, condition report, and status code.
 
-#### Scenario: Initial duration is within the limit
-- **WHEN** an initial loan is set to a duration of six months or less
-- **THEN** the system accepts the initial duration
+#### Scenario: Loan status changes
 
-#### Scenario: Initial duration exceeds the limit
-- **WHEN** an initial loan is set to a duration greater than six months
-- **THEN** the system does not accept the initial duration
+- **WHEN** a loan progresses to a different lifecycle status
+- **THEN** the system SHALL update its recorded status code.
 
-### Requirement: A loan may receive one committee-approved extension
-The system SHALL allow a loan to be extended once for up to three months after committee approval.
+### Requirement: Initial loan duration
 
-#### Scenario: Extension is approved
-- **WHEN** one extension request is approved by the committee
-- **THEN** the loan return date may be extended by up to three months
+The system SHALL limit the initial loan duration to a maximum of six months.
 
-#### Scenario: Extension limit is exceeded
+#### Scenario: Duration within the limit
+
+- **WHEN** an initial loan duration is six months or less
+- **THEN** the system SHALL consider the duration compliant with the initial duration limit.
+
+#### Scenario: Duration exceeds the limit
+
+- **WHEN** an initial loan duration exceeds six months
+- **THEN** the system SHALL consider the duration non-compliant.
+
+### Requirement: Committee-approved loan extension
+
+The system SHALL allow a loan to be extended only once, for a maximum of three months, subject to committee approval.
+
+#### Scenario: Valid extension approved
+
+- **WHEN** a loan has not previously been extended
+- **AND** the requested extension does not exceed three months
+- **AND** the committee approves the extension
+- **THEN** the system SHALL update the agreed return date and record the approved extension.
+
+#### Scenario: Extension exceeds three months
+
 - **WHEN** a requested extension exceeds three months
-- **THEN** the system does not accept the extension
+- **THEN** the system SHALL NOT approve the extension as compliant.
 
-### Requirement: Extension requests may be submitted after the return date
-The system SHALL allow an extension request to be submitted after the loan's return date.
+#### Scenario: Second extension requested
 
-#### Scenario: Request submitted after return date
-- **WHEN** an extension request is submitted after the recorded return date
-- **THEN** the system accepts the request for committee consideration
+- **WHEN** a loan has already been extended once
+- **THEN** the system SHALL NOT grant another extension.
 
-### Requirement: Late returns are charged per day
-The system SHALL charge 100 euros for each day a loan is returned late.
+#### Scenario: Extension without committee approval
 
-#### Scenario: Loan is returned late
-- **WHEN** a loan is returned after its return date
-- **THEN** the system charges 100 euros per late day
+- **WHEN** an extension request has not been approved by the committee
+- **THEN** the system SHALL NOT extend the agreed return date.
 
-#### Scenario: Retroactive extension fee treatment is unresolved
-- **WHEN** an extension request submitted after the return date is later approved
-- **THEN** the system leaves retrospective late-fee treatment unresolved
+### Requirement: Extension requests after the return date
 
-### Requirement: Combined duration ambiguity remains unresolved
-The maximum total duration after combining an initial loan and an extension SHALL remain unresolved.
+The system SHALL allow extension requests to be submitted after the agreed return date.
 
-#### Scenario: Combined duration is evaluated
-- **WHEN** an initial loan of up to six months is combined with an extension of up to three months
-- **THEN** the system does not invent a maximum combined duration
+#### Scenario: Extension requested after the return date
+
+- **WHEN** an extension request is submitted after the agreed return date
+- **THEN** the system SHALL allow the request to be recorded for committee consideration.
+
+### Requirement: Late return fees
+
+Late returns SHALL incur a fee of 100 euros per day. The system SHALL support calculating and recording the applicable late return fee.
+
+#### Scenario: Artwork returned on time
+
+- **WHEN** an artwork is returned on or before its applicable agreed return date
+- **THEN** no late return fee SHALL be incurred.
+
+#### Scenario: Artwork returned late
+
+- **WHEN** an artwork is returned after its applicable agreed return date
+- **AND** no retrospective extension affects the calculation
+- **THEN** the system SHALL calculate the late return fee at 100 euros per late day.
