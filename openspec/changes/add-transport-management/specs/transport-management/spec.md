@@ -4,43 +4,80 @@
 
 Support the registrar in coordinating artwork shipments and tracking artwork movements from dispatch through arrival.
 
+
 ## ADDED Requirements
 
 ### Requirement: Shipment coordination and movement tracking
-The system SHALL support the registrar in coordinating shipments and tracking artwork movements.
 
-#### Scenario: Artwork movement is tracked
-- **WHEN** an artwork shipment movement is recorded
-- **THEN** the system makes the movement available for tracking
+The system SHALL support the registrar in coordinating artwork shipments and maintaining records of artwork movements.
+
+#### Scenario: Artwork movement recorded
+
+- **WHEN** an artwork movement is recorded
+- **THEN** the system SHALL associate the movement with the corresponding artwork and loan.
+
+#### Scenario: Registrar consults artwork movements
+
+- **WHEN** the registrar consults the shipment information for an artwork
+- **THEN** the system SHALL provide its recorded movements.
 
 ### Requirement: Museum selects an approved fine-art carrier
-The system SHALL allow the museum to select the shipping company from its approved fine-art carriers.
 
-#### Scenario: Carrier selected from approved carriers
-- **WHEN** the museum selects a shipping company for an artwork shipment
-- **THEN** the selected company is one of the museum's approved fine-art carriers
+The system SHALL restrict shipping company selection to the museum's approved fine-art carriers.
 
-### Requirement: Each artwork travels in its own crate
-The system SHALL require each artwork to travel in its own crate.
+#### Scenario: Approved carrier selected
 
-#### Scenario: Shipment crates are associated with individual artworks
-- **WHEN** artworks are prepared for shipment
-- **THEN** each artwork is associated with its own crate
+- **WHEN** the museum selects a shipping company from its approved list
+- **THEN** the system SHALL allow the carrier to be assigned to the shipment.
 
-### Requirement: Custom climate-controlled crates are limited by artwork value
-The system SHALL allow custom climate-controlled crates only for artworks valued above 200,000 euros.
+#### Scenario: Unapproved carrier selected
 
-#### Scenario: Artwork value is above 200000 euros
+- **WHEN** a shipping company is not on the museum's approved list
+- **THEN** the system SHALL NOT allow it to be assigned as an approved carrier for the shipment.
+
+### Requirement: Individual artwork crates
+
+The system SHALL support assigning a separate crate to each artwork being transported.
+
+#### Scenario: Individual crates assigned
+
+- **WHEN** multiple artworks are prepared for shipment
+- **THEN** the system SHALL require a separate crate assignment for each artwork.
+
+#### Scenario: Crate shared by multiple artworks
+
+- **WHEN** multiple artworks are assigned to the same crate for a shipment
+- **THEN** the system SHALL identify the assignment as non-compliant.
+
+### Requirement: Custom climate-controlled crate eligibility
+
+The system SHALL restrict eligibility for custom climate-controlled crates to artworks valued strictly above 200,000 euros.
+
+#### Scenario: Artwork valued above the threshold
+
 - **WHEN** an artwork is valued above 200,000 euros
-- **THEN** the artwork may travel in a custom climate-controlled crate
+- **THEN** the system SHALL identify the artwork as eligible for a custom climate-controlled crate.
 
-#### Scenario: Artwork value is 200000 euros or below
-- **WHEN** an artwork is valued at or below 200,000 euros
-- **THEN** the system does not allow it to travel in a custom climate-controlled crate
+#### Scenario: Artwork valued at the threshold
 
-### Requirement: Crates are opened immediately on arrival
-The system SHALL require crates to be opened immediately upon arrival.
+- **WHEN** an artwork is valued at exactly 200,000 euros
+- **THEN** the system SHALL identify the artwork as ineligible for a custom climate-controlled crate.
 
-#### Scenario: Crate arrives
+#### Scenario: Artwork valued below the threshold
+
+- **WHEN** an artwork is valued below 200,000 euros
+- **THEN** the system SHALL identify the artwork as ineligible for a custom climate-controlled crate.
+
+### Requirement: Crate opening upon arrival
+
+Crates SHALL be opened immediately upon arrival. The system SHALL support recording crate arrival and opening events.
+
+#### Scenario: Crate arrives at its destination
+
 - **WHEN** a crate arrives at its destination
-- **THEN** the crate is opened immediately
+- **THEN** the system SHALL support recording its arrival.
+
+#### Scenario: Crate is opened
+
+- **WHEN** a crate is opened upon arrival
+- **THEN** the system SHALL support recording its opening in the shipment record.
