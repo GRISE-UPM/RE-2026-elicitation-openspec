@@ -63,7 +63,7 @@ The system SHALL not create, update, delete, reserve, or approve catalogue recor
 
 #### Scenario: Staff uses a read-only integration action
 - **WHEN** authorized staff perform an allowed catalogue lookup or availability check
-- **THEN** the system uses read-only catalogue operations
+- **THEN** the system retrieves the requested information without modifying the collections catalogue
 
 #### Scenario: Integration attempts a catalogue mutation
 - **WHEN** an implementation or action attempts to modify catalogue records or availability

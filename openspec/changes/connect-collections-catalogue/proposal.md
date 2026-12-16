@@ -25,7 +25,7 @@ None.
 
 - Collections catalogue read integration
 - Outgoing-loan artwork selection and draft creation
-- Artwork catalogue identifiers and cached/read-only catalogue fields
+- Artwork catalogue identifiers and retrieved catalogue fields
 - Availability lookup for loan dates
 - Integration error handling and retry behavior
 
