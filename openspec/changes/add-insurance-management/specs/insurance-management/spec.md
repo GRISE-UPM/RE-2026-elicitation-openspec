@@ -4,43 +4,86 @@
 
 Track artwork insurance, insured values, coverage periods, and insurance certificates for artwork loans.
 
+
 ## ADDED Requirements
 
-### Requirement: Insurance is tracked for travelling artworks
-The system SHALL support tracking insurance for artworks that travel outside the museum gallery.
+### Requirement: Artwork insurance tracking
 
-#### Scenario: Travel insurance is tracked
-- **WHEN** an artwork travels outside the museum gallery
-- **THEN** the system records its insurance information
+The system SHALL maintain insurance information for artworks involved in loans, including whether an artwork is insured.
 
-### Requirement: Artworks below the insurance threshold may travel uninsured
-The system SHALL allow an artwork valued below 10,000 euros to travel without insurance.
+#### Scenario: Insured artwork
 
-#### Scenario: Artwork valued below 10000 euros
+- **WHEN** an artwork is insured for a loan
+- **THEN** the system SHALL maintain its insurance information.
+
+#### Scenario: Uninsured artwork
+
+- **WHEN** an artwork travels without insurance
+- **THEN** the system SHALL record that the artwork is uninsured.
+
+### Requirement: Insurance exemption threshold
+
+The system SHALL recognise artworks valued strictly below 10,000 euros as eligible to travel without insurance.
+
+#### Scenario: Artwork valued below the threshold
+
 - **WHEN** an artwork is valued below 10,000 euros
-- **THEN** the artwork may travel without insurance
+- **THEN** the system SHALL identify the artwork as eligible for the insurance exemption.
 
-### Requirement: The borrower supplies the insured value
-The insured value SHALL be supplied by the borrower.
+#### Scenario: Artwork valued at the threshold
+
+- **WHEN** an artwork is valued at exactly 10,000 euros
+- **THEN** the system SHALL NOT consider the artwork eligible for the stated insurance exemption.
+
+#### Scenario: Artwork valued above the threshold
+
+- **WHEN** an artwork is valued above 10,000 euros
+- **THEN** the system SHALL NOT consider the artwork eligible for the stated insurance exemption.
+
+### Requirement: Borrower-supplied insured value
+
+The system SHALL record the insured value supplied by the borrower for the artwork.
 
 #### Scenario: Borrower provides insured value
-- **WHEN** the borrower provides an insured value for an artwork
-- **THEN** the system records the supplied insured value
 
-### Requirement: Insurance coverage spans the journey and return
-Insurance SHALL cover the artwork from departure from the museum gallery until it is back on display at the museum.
+- **WHEN** the borrower supplies an insured value
+- **THEN** the system SHALL record that value as the artwork's insured value for the loan.
 
-#### Scenario: Artwork leaves the gallery
-- **WHEN** an insured artwork departs from the museum gallery
-- **THEN** insurance coverage begins
+### Requirement: Insurance coverage period
+
+The system SHALL support tracking insurance coverage from the moment the artwork leaves the museum gallery until it is back on display at the museum.
+
+#### Scenario: Artwork departs from the museum
+
+- **WHEN** an insured artwork leaves the museum gallery
+- **THEN** the system SHALL identify its departure as the required beginning of the insurance coverage period.
+
+#### Scenario: Artwork returns but is not yet displayed
+
+- **WHEN** an insured artwork has returned to the museum but is not yet back on display
+- **THEN** the system SHALL recognise that insurance coverage is still required.
 
 #### Scenario: Artwork returns to display
+
 - **WHEN** an insured artwork is back on display at the museum
-- **THEN** insurance coverage ends
+- **THEN** the system SHALL identify this event as the end of the required insurance coverage period.
 
-### Requirement: Borrowers send insurance certificates after arrival
-The borrower SHALL send the insurance certificate within one week after the artwork arrives.
+### Requirement: Insurance certificate deadline
 
-#### Scenario: Certificate is sent within one week
-- **WHEN** the artwork arrives and the borrower sends the insurance certificate within one week
-- **THEN** the system records that the certificate was sent
+The system SHALL track whether the borrower sends the required insurance certificate within one week after the artwork arrives.
+
+#### Scenario: Certificate sent on time
+
+- **WHEN** the borrower sends the insurance certificate within one week after the artwork arrives
+- **THEN** the system SHALL record the certificate as submitted within the required deadline.
+
+#### Scenario: Certificate sent late
+
+- **WHEN** the borrower sends the insurance certificate more than one week after the artwork arrives
+- **THEN** the system SHALL identify the certificate submission as late.
+
+#### Scenario: Certificate missing after the deadline
+
+- **WHEN** the certificate submission deadline has passed
+- **AND** a required insurance certificate has not been submitted
+- **THEN** the system SHALL identify the certificate as outstanding and overdue.
