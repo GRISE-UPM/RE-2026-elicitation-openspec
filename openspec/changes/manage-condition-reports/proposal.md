@@ -25,12 +25,13 @@ None.
 
 - Outgoing loan records and condition-report attachments
 - Conservator review and comparison workflow
-- Borrower notification permissions and timestamped damage reports
+- Damage notification logging and timestamped damage reports
 - Reminder scheduling and notification delivery
 - Pending-paperwork/report views and audit history
 
 ### Assumptions
 
+- Borrowers notify the museum externally upon discovering damage, and authorized museum staff record the discovery time and notification receipt time in the system.
 - The 24-hour damage notification period begins when the borrower discovers or reasonably should have discovered the damage, using the museum's configured timezone.
 - A reminder is considered automatic when the system creates and schedules it without manual staff action.
 - Pending paperwork and reports continue to generate reminders until the required item is complete or the item is cancelled according to museum process.

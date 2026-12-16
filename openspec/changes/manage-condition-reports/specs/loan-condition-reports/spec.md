@@ -21,7 +21,7 @@ The system SHALL require an authorized user to create a condition report before 
 The system SHALL require an authorized user to create a post-return condition report after the artwork is returned.
 
 #### Scenario: Post-return report is recorded
-- **WHEN** an authorized museum user records the returned artwork's condition after the return date
+- **WHEN** an authorized museum user records the returned artwork's condition after the artwork is returned
 - **THEN** the system associates the post-return report, recorded date, attachments, and reviewer identity with the loan
 
 #### Scenario: Loan history is closed before report completion
@@ -40,19 +40,15 @@ The system SHALL allow the conservator to compare the pre-loan and post-return c
 - **THEN** the system records a no-change outcome with the conservator identity and review date
 
 ### Requirement: Twenty-four-hour borrower damage notification
-The system SHALL require the borrowing institution to notify the museum of discovered artwork damage within 24 hours of discovery.
+The system SHALL enforce the policy requiring the borrowing institution to notify the museum of discovered artwork damage within 24 hours of discovery and SHALL record received damage reports against the loan.
 
-#### Scenario: Borrower reports damage on time
-- **WHEN** an authorized borrower representative submits a damage notification no later than 24 hours after discovery
-- **THEN** the system timestamps the notification, associates it with the loan and artwork, and records it as on time
+#### Scenario: Museum staff record a borrower damage notification
+- **WHEN** authorized museum staff record a damage notification reported by the borrowing institution along with the discovery and notification times
+- **THEN** the system timestamps the record and associates the damage report with the outgoing loan and artwork
 
-#### Scenario: Borrower reports damage late
-- **WHEN** an authorized borrower representative submits a damage notification more than 24 hours after discovery
-- **THEN** the system records the notification and marks it as late
-
-#### Scenario: Unauthorized damage notification
-- **WHEN** a user without borrower authorization attempts to report loan damage
-- **THEN** the system rejects the notification and leaves the loan damage record unchanged
+#### Scenario: Unauthorized user attempts to record damage
+- **WHEN** an unauthorized user attempts to record a loan damage notification
+- **THEN** the system rejects the action and leaves the loan damage record unchanged
 
 ### Requirement: Automatic pending-item reminders
 The system SHALL automatically create and schedule reminders for incomplete loan paperwork or condition reports until they are complete or cancelled.
