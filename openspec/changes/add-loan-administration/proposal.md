@@ -1,35 +1,47 @@
+
 # Proposal
 
 ## Why
 
-The registrar needs support preparing loan agreements and maintaining accurate records for artwork loans. The system also needs to reflect the handling-fee responsibility stated for ordinary loan arrangements without assuming an amount or calculation method.
+The Riverside Regional Museum needs to support the registrar in preparing loan agreements and recording the handling-fee responsibility associated with artwork loans.
 
 ## What Changes
 
-- Add support for the registrar in preparing loan agreements and maintaining loan records.
-- Record that, for ordinary loan arrangements, the borrower pays the museum's handling fee.
-- Keep the handling-fee amount and calculation method, agreement contents, and signature process unresolved until clarified.
-- Preserve the separately defined late-return fee and damage obligations; this change does not replace or remove them.
+- Support preparing and maintaining loan agreements associated with artwork loans.
+- Allow the registrar to consult recorded loan agreements.
+- Record the borrower as responsible for paying the museum's handling fee.
+- Preserve the separately defined late return fees and restoration obligations.
+- Reuse the loan records defined in the existing loan-lifecycle capability without duplicating their requirements.
 
 ## Capabilities
 
 ### New Capabilities
-- `loan-administration`: Support loan agreement preparation, loan record maintenance, and the handling-fee responsibility for ordinary loan arrangements.
+
+- `loan-administration`: Support loan agreement preparation and maintenance, and record handling-fee responsibilities.
 
 ### Modified Capabilities
 
+- None.
+
 ## Open Questions
 
-- What is the amount of the museum's handling fee, and how is it calculated?
-- What qualifies as an ordinary loan arrangement?
+- What is the amount of the museum's handling fee?
+- How is the handling fee calculated?
+- Is the handling fee applied per loan or per artwork?
+- Who pays transportation, packaging, and insurance costs?
+- Does the borrower's obligation to pay only the handling fee refer exclusively to ordinary loan costs?
 - Which information must a loan agreement contain?
-- Who must sign a loan agreement, and what is the signature process?
-- Should the system only record handling-fee responsibility, or also calculate, invoice, or track payment of the fee?
-- Does "the borrower only pays the handling fee" describe ordinary loan costs only, separate from the confirmed late-return fee and damage obligations?
-- Are any additional loan-record details needed beyond the fields already defined in `loan-lifecycle`?
+- Who must sign the loan agreement?
+- When must the agreement be signed?
+- Should the system generate loan agreements or only maintain existing documents?
+- Should the system calculate, invoice, or track payment of handling fees?
+- Can an approved loan be cancelled?
+- Are there cancellation deadlines, fees, or other consequences?
 
 ## Impact
 
-- Adds the `loan-administration` capability.
-- Relates to the existing `loan-lifecycle` specification, which continues to define loan-record fields and the separate late-return fee, and to `condition-management`, which defines damage obligations.
-- No existing requirements are modified.
+- Adds the `loan-administration` OpenSpec capability and its requirements.
+- Relates to loan-lifecycle, transport-management, insurance-management, and condition-management.
+- Existing loan record requirements remain unchanged.
+- Existing late return fees and restoration obligations remain unchanged.
+- No implementation code or external systems are affected by this specification change.
