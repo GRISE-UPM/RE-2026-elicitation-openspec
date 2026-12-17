@@ -30,6 +30,10 @@ The system SHALL support recording damage reported during an artwork loan.
 - **WHEN** damage is reported during a loan
 - **THEN** the system SHALL support recording the reported damage
 
+#### Scenario: Report remains associated with the loan
+- **WHEN** damage is recorded for an artwork during a loan
+- **THEN** the recorded damage SHALL be associated with that loan
+
 ### Requirement: Borrower damage reporting
 
 The borrower SHALL report damage within twenty-four hours.

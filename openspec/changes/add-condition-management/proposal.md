@@ -21,3 +21,11 @@ None.
 ## Impact
 
 This greenfield change specifies business behavior for the museum loan system.
+
+## Open Questions
+
+- What event starts the twenty-four-hour reporting period, and what is the reporting procedure?
+- Who selects the restorer? Elena said the borrower selects one, but the interview assistant flagged that statement as potentially inconsistent and clarification was unsuccessful.
+- What information belongs in a condition report and how is the comparison documented?
+
+The exact start of the reporting period and the procedure remain open; the obligation is stated without assuming either.
