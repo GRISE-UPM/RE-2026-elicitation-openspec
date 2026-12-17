@@ -14,6 +14,10 @@ The system SHALL maintain a record of every artwork loan.
 - **WHEN** an artwork loan is recorded
 - **THEN** the system SHALL retain a record of that loan
 
+#### Scenario: Multiple loans
+- **WHEN** multiple artwork loans are recorded
+- **THEN** the system SHALL retain a record of each loan
+
 ### Requirement: Artwork location
 
 The system SHALL allow museum staff to determine the current location of each artwork.
