@@ -21,3 +21,11 @@ None.
 ## Impact
 
 This greenfield change specifies business behavior for the museum loan system.
+
+## Open Questions
+
+- Elena repeatedly stated that an extension may be requested after the scheduled return date; confirm this provisional statement and its consequences.
+- Who is on the committee, what criteria does it use, and what is the request procedure?
+- How is a month measured for the maximum extension, especially at month ends?
+
+Three months is retained as stated, without converting it to a fixed number of days.
