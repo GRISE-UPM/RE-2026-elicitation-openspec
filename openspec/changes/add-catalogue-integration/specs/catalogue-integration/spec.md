@@ -22,3 +22,7 @@ The system SHALL retrieve information about artwork barcode labels from the exis
 - **WHEN** barcode label information for an artwork is requested from the catalogue
 - **THEN** the system SHALL retrieve the available label information
 
+#### Scenario: Another artwork
+- **WHEN** barcode label information is requested for another artwork in the catalogue
+- **THEN** the system SHALL retrieve the available label information for that artwork
+
