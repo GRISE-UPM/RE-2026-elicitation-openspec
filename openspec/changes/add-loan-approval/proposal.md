@@ -22,3 +22,10 @@ None.
 ## Impact
 
 This greenfield capability concerns the museum's loan review process. No technical architecture is established.
+
+## Open Questions
+
+- Is the committee's input binding? Elena initially described committee approval but later described input.
+- In what order are decisions made, and how are disagreements handled?
+- How many of the museum's four curators participate in a review?
+- Who makes up the committee, and what criteria determine artwork eligibility?

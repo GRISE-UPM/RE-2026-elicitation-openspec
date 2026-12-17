@@ -22,6 +22,10 @@ The system SHALL support approval of every loan by the head of the registrar's o
 - **WHEN** the head of the registrar's office approves a loan
 - **THEN** the system SHALL support recording that approval
 
+#### Scenario: Approval is required
+- **WHEN** a loan is considered for approval
+- **THEN** the system SHALL identify approval by the head of the registrar's office as required
+
 ### Requirement: High-value artwork decisions
 
 The system SHALL support the director's decision and committee input for loans involving artworks worth more than 100,000 euros.
@@ -29,3 +33,7 @@ The system SHALL support the director's decision and committee input for loans i
 #### Scenario: Artwork exceeds the threshold
 - **WHEN** a loan involves an artwork worth more than 100,000 euros
 - **THEN** the system SHALL support the director's decision and committee input
+
+#### Scenario: Artwork at the threshold
+- **WHEN** an artwork is worth exactly 100,000 euros
+- **THEN** the system SHALL NOT apply the more-than-100,000-euro rule to that artwork
