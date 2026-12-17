@@ -1,0 +1,32 @@
+# Spec Delta
+
+## Purpose
+
+Maintain accessible records of artwork loans, their locations and statuses.
+
+## ADDED Requirements
+
+### Requirement: Loan records
+
+The system SHALL maintain a record of every artwork loan.
+
+#### Scenario: A loan is recorded
+- **WHEN** an artwork loan is recorded
+- **THEN** the system SHALL retain a record of that loan
+
+### Requirement: Artwork location
+
+The system SHALL allow museum staff to determine the current location of each artwork.
+
+#### Scenario: Staff checks a location
+- **WHEN** museum staff seek the current location of an artwork
+- **THEN** the system SHALL make the current location available
+
+### Requirement: Loan status
+
+The system SHALL allow museum staff to monitor the status of each artwork loan.
+
+#### Scenario: Staff checks a status
+- **WHEN** museum staff seek the status of an artwork loan
+- **THEN** the system SHALL make its status available
+
