@@ -1,0 +1,38 @@
+schema: spec-driven
+skillsScope: project
+context: |
+  Tech stack: TypeScript, React, Node.js, PostgreSQL
+  API style: RESTful
+  Testing: Jest + React Testing Library
+  We value backwards compatibility for all public APIs
+  Keep every file concise and easy to read: short sentences, no filler
+  Use as few languages as possible; do not add a new language or tool when an existing one works
+  Record every unclear point or assumption as a question for Elena in openspec/questions-interview-2.md:
+  add it under its topic, in everyday business language, with the change it comes from and what the specs assume now;
+  do not repeat a question already there
+
+rules:
+  proposal:
+    - Include rollback plan
+    - Keep it short and plain
+  specs:
+    - Use Given/When/Then format
+    - Reference existing patterns before inventing new ones
+    - Check requirements linked to this change in existing specs
+    - Flag and resolve inconsistencies between requirements before finishing
+  design:
+    - Choose the change that touches the fewest lines of code
+  tasks:
+    - Keep each task short and readable
+    - Every task that changes behaviour includes a test for it
+
+operations:
+  apply:
+    guidance:
+      - Change as few lines of code as possible
+      - Every new change has a test
+      - Run focused tests before the full suite
+      - Always run the tests and see them pass before committing
+  archive:
+    guidance:
+      - Keep the completion summary concise
