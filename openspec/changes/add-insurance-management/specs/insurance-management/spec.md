@@ -8,7 +8,7 @@ Support management of insurance certificates for approved artwork loans.
 
 ### Requirement: Insurance process timing
 
-The system SHALL support starting the insurance process after loan approval.
+The insurance process SHALL start after loan approval, and the system SHALL support that process.
 
 #### Scenario: Approved loan
 - **WHEN** a loan has been approved and the insurance process starts
