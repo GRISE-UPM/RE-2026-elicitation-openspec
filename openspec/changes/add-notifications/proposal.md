@@ -21,3 +21,11 @@ None.
 ## Impact
 
 This greenfield change specifies business behavior for the museum loan system.
+
+## Open Questions
+
+- Which events trigger notifications and which reminders are needed?
+- What schedules, channels, content, and recipient selection rules apply?
+- Which circumstances involve the museum team, the borrower, or the insurance company?
+
+Recipients and triggers are intentionally unspecified; each message is not assumed to go to every stakeholder.
