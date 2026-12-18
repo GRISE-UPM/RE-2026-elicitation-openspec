@@ -1,0 +1,47 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Greenfield system to manage the loans of artworks of the Riverside Regional
+  Museum (a fictional regional museum). The client is Elena, head of the
+  registrar's office. There is no existing code or specification.
+  Today loans are handled with paper files, spreadsheets and email.
+  Write every artifact in English. Specs describe observable behaviour in the
+  museum's business language, independent of any technology.
+
+rules:
+  proposal:
+    - List open questions to confirm with the client in a dedicated section
+  specs:
+    - Only include rules the client stated; record assumptions in the proposal
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

@@ -1,0 +1,88 @@
+# Spec Delta
+
+## Purpose
+
+Lets a borrowing institution ask to keep the works of an approved loan longer, limits such requests to one per loan and three months at most, and changes the loan's return date only once the extension is approved.
+
+## ADDED Requirements
+
+### Requirement: Borrower asks to extend an approved loan
+The system SHALL allow a borrowing institution to ask to extend a loan whose request has the status "approved". The extension request SHALL state the new return date it asks for. A valid extension request SHALL be recorded as pending a decision. The system SHALL accept the extension request even when the loan's current return date has already passed. The system SHALL NOT record an extension request for a loan request that is pending or refused.
+
+#### Scenario: Extension of an approved loan is asked for
+- **GIVEN** an approved loan that returns on 1 June
+- **WHEN** the borrower asks to extend it until 1 July
+- **THEN** the extension request is recorded with the status "pending"
+- **AND** the extension request appears among the extension requests awaiting a decision
+
+#### Scenario: Extension asked after the return date has passed
+- **GIVEN** an approved loan that returned on 1 June according to its return date
+- **AND** today is 5 June
+- **WHEN** the borrower asks to extend it until 1 August
+- **THEN** the extension request is recorded with the status "pending"
+
+#### Scenario: Extension of a loan request that is still pending
+- **GIVEN** a loan request with the status "pending"
+- **WHEN** the borrower asks to extend it
+- **THEN** the extension request is not recorded
+- **AND** the borrower is told that only an approved loan can be extended
+
+#### Scenario: Extension of a refused loan request
+- **GIVEN** a loan request with the status "refused"
+- **WHEN** the borrower asks to extend it
+- **THEN** the extension request is not recorded
+- **AND** the borrower is told that only an approved loan can be extended
+
+### Requirement: Extension lasts three months at most
+The system SHALL accept an extension request only if the new return date is no more than three months after the loan's current return date. A request for a longer extension SHALL NOT be recorded, and the borrower SHALL be told that a loan can be extended by three months at most.
+
+#### Scenario: Extension of exactly three months
+- **GIVEN** an approved loan that returns on 1 June
+- **WHEN** the borrower asks to extend it until 1 September
+- **THEN** the extension request is recorded with the status "pending"
+
+#### Scenario: Extension longer than three months
+- **GIVEN** an approved loan that returns on 1 June
+- **WHEN** the borrower asks to extend it until 15 September
+- **THEN** the extension request is not recorded
+- **AND** the borrower is told that a loan can be extended by three months at most
+
+### Requirement: A loan can be extended only once
+The system SHALL allow a borrower to ask to extend a given loan only once. A second extension request for a loan that already has a pending or approved extension request SHALL NOT be recorded, and the borrower SHALL be told that a loan can be extended only once.
+
+#### Scenario: Second request after an approved extension
+- **GIVEN** an approved loan whose extension has been approved
+- **WHEN** the borrower asks to extend it again
+- **THEN** the second extension request is not recorded
+- **AND** the borrower is told that a loan can be extended only once
+
+#### Scenario: Second request while the first is pending
+- **GIVEN** an approved loan with a pending extension request
+- **WHEN** the borrower asks to extend it again
+- **THEN** the second extension request is not recorded
+- **AND** the borrower is told that a loan can be extended only once
+
+### Requirement: Extension takes effect only once approved
+The system SHALL change a loan's return date to the new return date of its extension request only when that extension request is approved. While the extension request is pending, and if it is refused, the loan SHALL keep its current return date.
+
+#### Scenario: Extension request is pending
+- **GIVEN** an approved loan that returns on 1 June
+- **AND** a pending extension request until 1 August
+- **WHEN** the registrar's office looks up the loan
+- **THEN** the loan's return date is 1 June
+
+#### Scenario: Extension request is approved
+- **GIVEN** an approved loan that returns on 1 June
+- **AND** a pending extension request until 1 August
+- **WHEN** the extension request is approved
+- **THEN** the extension request has the status "approved"
+- **AND** the loan's return date is 1 August
+- **AND** the extension request no longer appears among the extension requests awaiting a decision
+
+#### Scenario: Extension request is refused
+- **GIVEN** an approved loan that returns on 1 June
+- **AND** a pending extension request until 1 August
+- **WHEN** the extension request is refused
+- **THEN** the extension request has the status "refused"
+- **AND** the loan's return date is 1 June
+- **AND** the extension request no longer appears among the extension requests awaiting a decision
