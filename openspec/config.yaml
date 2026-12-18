@@ -1,0 +1,22 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Greenfield artwork loan management system for a regional museum's registrar's office.
+  Replaces paper files and spreadsheets for 9 internal users (3 registrar staff, 4 curators, 1 conservator, 1 director) and indirect stakeholders (borrowers, shipping companies, insurers, visitors).
+  Target release: next March while the museum's loan programme is closed.
+  All specifications describe observable system behaviour rather than implementation details.
+
+rules:
+  proposal:
+    - Clearly state Why, What Changes, Capabilities (New / Modified), and Impact.
+    - Describe scope and motivation without implementation specifics such as table or endpoint names.
+  specs:
+    - Use SHALL or MUST in every requirement.
+    - Keep requirements atomic, verifiable, and free of vague wording ("appropriate", "usually", "etc.").
+    - Write every scenario with exactly four # (#### Scenario:) using WHEN and THEN (and optional GIVEN / AND) clauses.
+    - Cover boundary values, limits, and error or rejection paths.
+  design:
+    - Record architectural decisions, data flow, and trade-offs without restating requirements.
+  tasks:
+    - Break work into ordered implementation steps and include verification tasks covering every scenario.
