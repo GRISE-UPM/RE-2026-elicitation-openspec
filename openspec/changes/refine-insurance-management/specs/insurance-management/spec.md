@@ -4,11 +4,15 @@
 
 ### Requirement: Insurance coverage period
 
-Insurance SHALL cover an insured artwork from its departure from the lending museum until it is back on display there.
+For an insured artwork loan, insurance SHALL cover the period from the artwork leaving the lending museum gallery until it is back on display at the lending museum.
 
-#### Scenario: Insured loan
-- **WHEN** an insured artwork leaves the museum
-- **THEN** coverage SHALL continue until it is back on display
+#### Scenario: Artwork is in transit
+- **WHEN** an insured artwork has left the lending museum gallery and has not returned
+- **THEN** the required coverage period SHALL include that time
+
+#### Scenario: Returned artwork awaiting display
+- **WHEN** an insured artwork has returned to the lending museum but has not yet been put back on display
+- **THEN** the required coverage period SHALL continue until it is back on display
 
 ### Requirement: Low-value insurance exception
 
@@ -18,24 +22,40 @@ An artwork worth less than 10,000 euros SHALL be allowed to travel without insur
 - **WHEN** an artwork is worth less than 10,000 euros
 - **THEN** the low-value insurance exception SHALL apply
 
+#### Scenario: At the threshold
+- **WHEN** an artwork is worth exactly 10,000 euros
+- **THEN** the less-than-10,000-euro exception SHALL NOT apply
+
+#### Scenario: Above the threshold
+- **WHEN** an artwork is worth more than 10,000 euros
+- **THEN** the less-than-10,000-euro exception SHALL NOT apply
+
 ### Requirement: Insurance coverage exclusions
 
 Insurance SHALL exclude normal wear and tear and gradual deterioration.
 
-#### Scenario: Excluded damage
-- **WHEN** damage consists of normal wear and tear or gradual deterioration
-- **THEN** the damage SHALL be excluded from coverage
+#### Scenario: Wear and tear
+- **WHEN** damage consists of normal wear and tear
+- **THEN** the damage SHALL be excluded from insurance coverage
+
+#### Scenario: Gradual deterioration
+- **WHEN** damage consists of gradual deterioration
+- **THEN** the damage SHALL be excluded from insurance coverage
 
 ## MODIFIED Requirements
 
 ### Requirement: Borrower certificate
 
-The system SHALL support management of the insurance certificate provided by the borrower for an insured artwork loan. The borrower SHALL provide it within one week after the artwork arrives at the borrowing institution.
+For insured artwork loans, the system SHALL support recording the borrower's insurance certificate and identifying whether it was received within one week after arrival at the borrowing institution.
 
 #### Scenario: Borrower provides certificate
 - **WHEN** the borrower provides an insurance certificate for an insured loan
 - **THEN** the system SHALL support recording the certificate for that loan
 
-#### Scenario: Certificate deadline
-- **WHEN** an insured artwork arrives at the borrowing institution
-- **THEN** the borrower SHALL provide the certificate within one week after arrival
+#### Scenario: Certificate received within a week
+- **WHEN** the borrower provides the certificate within one week after arrival at the borrowing institution
+- **THEN** the system SHALL identify that the stated certificate deadline is met
+
+#### Scenario: Certificate received later than one week
+- **WHEN** the borrower provides the certificate more than one week after arrival at the borrowing institution
+- **THEN** the system SHALL identify that the stated certificate deadline is not met
