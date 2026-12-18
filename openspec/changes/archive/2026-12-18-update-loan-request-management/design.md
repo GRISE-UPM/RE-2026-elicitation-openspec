@@ -8,22 +8,24 @@ The existing `loan-request-management` capability covers request details, submis
 
 **Goals:**
 - Support recording a borrower-provided facility report about exhibition-room climate control and security.
-- Keep report recording separate from request decisions unless those effects are clarified.
+- Associate the report with the corresponding borrower and loan request.
+- Identify when a loan request has no associated required facility report.
 
 **Non-Goals:**
 - Define environmental thresholds, security standards, deadlines, report format, or acceptance criteria.
-- Make report recording automatically approve, reject, or otherwise change a loan request.
+- Make report recording or missing-report identification automatically approve or reject a loan request.
 - Change existing submission, review, approval, regional authorisation, or overlapping-request behavior.
 
 ## Decisions
 
 - Treat facility-report recording as an added loan-request capability rather than changing the existing request-capture requirement. This preserves current request fields and intake behavior.
-- Limit the system behavior to recording the report. An alternative would be to assess it or make it a request gate, but the interview did not define standards or decision consequences.
-- Leave report association details unresolved rather than assuming whether the report belongs to a borrower, an exhibition, a particular request, or specific rooms.
+- Associate each recorded facility report with the corresponding borrower and loan request, as specified by the current delta. Do not infer additional room-level associations or report-reuse behavior.
+- Identify a missing report without inferring an automatic approval or rejection. Report assessment criteria and any effect on a loan decision remain unspecified.
+- Limit report content to what is established: it demonstrates climate control and security in exhibition rooms. Do not introduce thresholds, security standards, a format, or a deadline.
 
 ## Risks / Trade-offs
 
-- Report content, association, and evaluation are not defined → Record the report without imposing a format, assessment outcome, or approval effect until clarified.
+- Report content details, evaluation, timing, and reuse are not defined → Record and associate the report as specified, identify its absence, and defer any further rules until clarified.
 
 ## Migration Plan
 
