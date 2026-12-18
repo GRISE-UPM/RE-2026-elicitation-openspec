@@ -1,31 +1,44 @@
+
 # Proposal
 
 ## Why
 
-The second client interview clarified who signs loan agreements and who bears insurance and transportation costs. The loan-administration capability should reflect these responsibilities while preserving the existing handling-fee distinction and separate late-return and restoration obligations.
+The second client interview clarified that the registrar signs loan agreements and that the museum covers insurance and transportation costs, while the borrower pays the museum's handling fee.
 
 ## What Changes
 
-- Update loan agreement preparation to reflect that the registrar signs the agreement.
-- Update cost responsibility to record the museum as covering insurance and transportation costs.
-- Preserve the rule that, for ordinary loan arrangements, the borrower only pays the museum's handling fee.
-- Preserve late-return fees and restoration obligations in their existing requirements.
-- Do not add electronic signatures, payment processing, handling fee amounts, or additional signatories.
+- Establish the registrar's responsibility for signing loan agreements.
+- Support recording signed agreements associated with artwork loans.
+- Establish the museum's responsibility for insurance and transportation costs.
+- Preserve the borrower's responsibility for paying the museum's handling fee.
+- Distinguish ordinary loan costs from late return fees and restoration obligations.
+- Preserve all existing loan agreement preparation and consultation functionality.
 
 ## Capabilities
 
 ### New Capabilities
 
+- None.
+
 ### Modified Capabilities
-- `loan-administration`: Update agreement preparation and cost responsibility requirements.
+
+- `loan-administration`: Update loan agreement preparation and handling fee responsibility requirements to reflect signature and cost responsibilities.
 
 ## Open Questions
 
-- What constitutes an ordinary loan arrangement, and what cost responsibilities apply to non-ordinary arrangements?
 - What is the handling fee amount and calculation method?
-- What other agreement contents, if any, are required, and what is the signature process beyond the registrar's signature?
+- Is the handling fee applied per loan or per artwork?
+- At what stage must the registrar sign the agreement?
+- Are additional signatories required?
+- What information must a loan agreement contain?
+- Are courier and packaging expenses included in the museum's transportation costs?
+- Are there exceptions to the stated distribution of ordinary loan costs?
+- How are insurance responsibilities coordinated with the borrower's insurer's obligation to pay restoration costs?
 
 ## Impact
 
-- Updates the existing `loan-administration` capability only.
-- Does not change the separate late-return fee or restoration responsibility requirements.
+- Updates the two existing requirements in `loan-administration`.
+- Preserves the existing requirement names.
+- Existing late return fees and restoration obligations remain unchanged.
+- No new capabilities or duplicate requirements are introduced.
+- No implementation code is affected.
