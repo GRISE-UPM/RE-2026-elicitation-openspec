@@ -2,31 +2,29 @@
 
 ## ADDED Requirements
 
-### Requirement: Insurance certificate beneficiary recording and checking
-The system SHALL support recording the beneficiary named on an insurance certificate and checking whether it names Riverside Regional Museum.
+
+## ADDED Requirements
+
+### Requirement: Insurance certificate beneficiary
+
+Insurance certificates for artwork loans SHALL name Riverside Regional Museum as the beneficiary. The system SHALL support recording and checking the named beneficiary.
 
 #### Scenario: Certificate beneficiary recorded
-- **WHEN** a beneficiary is named on an insurance certificate for an artwork loan
-- **THEN** the system SHALL allow the named beneficiary to be recorded with the certificate.
 
-#### Scenario: Certificate beneficiary checked
-- **WHEN** the system checks the beneficiary recorded for an insurance certificate
-- **THEN** the system SHALL indicate whether the certificate names Riverside Regional Museum.
+- **WHEN** an insurance certificate is recorded for an artwork loan
+- **THEN** the system SHALL support recording the named beneficiary associated with that certificate.
 
-## MODIFIED Requirements
+#### Scenario: Correct beneficiary
 
-### Requirement: Insurance certificate deadline
-The system SHALL track whether the borrower sends the required insurance certificate within one week after the artwork arrives. The required insurance certificate SHALL name Riverside Regional Museum as beneficiary.
+- **WHEN** an insurance certificate identifies Riverside Regional Museum as the beneficiary
+- **THEN** the system SHALL identify the beneficiary requirement as satisfied.
 
-#### Scenario: Certificate sent on time
-- **WHEN** the borrower sends the insurance certificate within one week after the artwork arrives
-- **THEN** the system SHALL record the certificate as submitted within the required deadline.
+#### Scenario: Incorrect beneficiary
 
-#### Scenario: Certificate sent late
-- **WHEN** the borrower sends the insurance certificate more than one week after the artwork arrives
-- **THEN** the system SHALL identify the certificate submission as late.
+- **WHEN** an insurance certificate identifies another institution as the beneficiary instead of Riverside Regional Museum
+- **THEN** the system SHALL identify the beneficiary requirement as not satisfied.
 
-#### Scenario: Certificate missing after the deadline
-- **WHEN** the certificate submission deadline has passed
-- **AND** a required insurance certificate has not been submitted
-- **THEN** the system SHALL identify the certificate as outstanding and overdue.
+#### Scenario: Beneficiary missing
+
+- **WHEN** an insurance certificate does not name a beneficiary
+- **THEN** the system SHALL identify the required beneficiary information as missing.
