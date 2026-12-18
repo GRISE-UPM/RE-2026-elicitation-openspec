@@ -1,31 +1,39 @@
+
 # Proposal
 
 ## Why
 
-The second client interview adds a borrower-provided facility report demonstrating climate control and security in the exhibition rooms. The loan-request capability needs to support recording this report without changing the existing request, review, approval, authorisation, or overlap behavior.
+The second client interview established that borrowers must provide a facility report demonstrating climate control and security in their exhibition rooms.
 
 ## What Changes
 
-- Add support for recording a borrower's facility report about climate control and security in its exhibition rooms.
+- Establish the borrower's obligation to provide a facility report.
+- Support recording facility reports associated with borrowers and loan requests.
+- Identify missing required facility reports.
 - Preserve all existing loan-request submission, review, approval, regional authorisation, and overlapping-request requirements.
-- Do not define environmental thresholds, security standards, report deadlines, or automatic approval criteria.
 
 ## Capabilities
 
 ### New Capabilities
 
+- None.
+
 ### Modified Capabilities
-- `loan-request-management`: Add support for recording a borrower-provided facility report.
+
+- `loan-request-management`: Add mandatory borrower facility report requirements and support recording and tracking their availability.
 
 ## Open Questions
 
-- What information or evidence must the facility report contain to demonstrate climate control and security?
-- Is the report required at a particular stage of the loan-request process, and if so, when?
-- How does the registrar assess the report, and does that assessment affect request review or approval?
-- Are there specific environmental thresholds or security standards? None were established in the interview.
-- How should the report be associated with the borrower, exhibition, or loan request if an institution has multiple exhibition rooms or requests?
+- What information or evidence must the facility report contain?
+- At what stage must the facility report be submitted?
+- Who is responsible for reviewing and validating the report?
+- How does the facility report affect loan approval?
+- What environmental thresholds and security standards apply?
+- Can an existing facility report be reused for subsequent loan requests?
 
 ## Impact
 
-- Updates the existing `loan-request-management` capability only.
-- Existing submission deadlines, review handling, head-of-registrar approval, regional authorisation checks, and overlapping-request handling remain unchanged.
+- Updates the existing `loan-request-management` capability.
+- Adds the borrower facility report requirement.
+- Existing submission deadlines, review handling, approval responsibilities, regional authorisation checks, and overlapping-request requirements remain unchanged.
+- No implementation code is affected.
