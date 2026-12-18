@@ -9,20 +9,12 @@ The system SHALL require the conservator to prepare a condition report with phot
 - **WHEN** the conservator prepares the artwork's condition report before shipment
 - **THEN** the system stores the report and its photographs in association with the loan
 
-#### Scenario: Pre-shipment report is missing
-- **WHEN** shipment information is recorded before a conservator-prepared condition report with photographs exists
-- **THEN** the system identifies the missing pre-shipment report
-
 ### Requirement: Borrower prepares an arrival condition report with photographs
 The system SHALL require the borrower to prepare a condition report with photographs when the artwork arrives.
 
 #### Scenario: Arrival report is prepared
 - **WHEN** the borrower prepares the arrival condition report
 - **THEN** the system stores the report and its photographs in association with the loan
-
-#### Scenario: Borrower report is prepared without photographs
-- **WHEN** the borrower submits an arrival condition report without photographs
-- **THEN** the system identifies that photographs are missing
 
 ### Requirement: Conservator compares a returned artwork with the pre-shipment report
 The system SHALL support the conservator comparing the returned artwork with the pre-shipment condition report.
@@ -31,9 +23,9 @@ The system SHALL support the conservator comparing the returned artwork with the
 - **WHEN** the artwork is returned and the conservator performs the comparison
 - **THEN** the system makes the pre-shipment report and photographs available to the conservator for comparison
 
-#### Scenario: Pre-shipment report is not available
-- **WHEN** the conservator attempts to compare a returned artwork and no pre-shipment report exists
-- **THEN** the system identifies that the pre-shipment report is unavailable
+#### Scenario: No separate return report is assumed
+- **WHEN** the returned artwork is compared
+- **THEN** the comparison uses the pre-shipment condition report and does not require a separate return report
 
 ### Requirement: Condition reports are part of the loan agreement
 The system SHALL associate condition reports with the loan agreement.

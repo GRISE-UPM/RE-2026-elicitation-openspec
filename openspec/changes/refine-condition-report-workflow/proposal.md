@@ -10,7 +10,7 @@ The current specification allows condition reports and photographs to be stored,
 - Record that the borrower prepares a condition report with photographs when the artwork arrives.
 - Record that the conservator compares the returned artwork with the pre-shipment condition report.
 - Record that the condition report is part of the loan agreement.
-- Do not introduce a separate return condition report; the return check is explicitly based on comparison with the pre-shipment report.
+- Leave the return check as a comparison against the pre-shipment report: Elena did not confirm a separate third report.
 
 ## Capabilities
 
@@ -26,4 +26,3 @@ None.
 
 - Affects the loan documents specification and any later implementation of condition-report creation and retrieval.
 - Requires the system to distinguish reports by preparation role and lifecycle event: conservator pre-shipment report, borrower arrival report, and conservator return comparison.
-- No external integrations or new implementation components are inferred by this proposal.
