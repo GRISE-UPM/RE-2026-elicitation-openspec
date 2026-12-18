@@ -44,11 +44,15 @@ The borrower SHALL report damage within twenty-four hours.
 
 ### Requirement: Restoration payment
 
-The borrower’s insurer SHALL pay for restoration of loan damage.
+The borrower’s insurer SHALL pay for restoration of damage covered by the loan insurance.
 
 #### Scenario: Restoration payment responsibility
-- **WHEN** restoration is required for damage during the loan
+- **WHEN** restoration is required for damage covered by loan insurance
 - **THEN** the borrower’s insurer SHALL pay for the restoration
+
+#### Scenario: Excluded damage
+- **WHEN** the damage consists of wear and tear or gradual deterioration excluded from coverage
+- **THEN** the insurer payment obligation for covered damage SHALL NOT be applied to that damage
 
 ### Requirement: Arrival condition report
 
