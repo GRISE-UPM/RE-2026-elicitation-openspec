@@ -36,3 +36,4 @@ None.
 - The insurer named by the borrower is the payer for damage restoration; the museum still records the damage notification within 24 hours.
 - The collections catalogue is the authoritative source for barcode number, title, and date of creation.
 - A return reminder is generated for an outstanding return and stops after the return is completed or cancelled.
+- The artist field is excluded from return reminders until confirmed.
