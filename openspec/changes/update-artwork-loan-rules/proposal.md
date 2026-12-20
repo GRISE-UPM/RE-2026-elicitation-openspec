@@ -2,12 +2,12 @@
 
 ## Why
 
-The existing artwork-loan rules cover only outgoing loans and use outdated duration, insurance, transport, and fee assumptions. Museum staff need one controlled workflow for both incoming and outgoing loans, with explicit eligibility, custody, paperwork, privacy, status, and reporting rules.
+The existing artwork-loan rules cover only outgoing loans and use outdated insurance, transport, and fee assumptions. Museum staff need one controlled workflow for both incoming and outgoing loans, with explicit eligibility, custody, paperwork, privacy, status, and reporting rules.
 
 ## What Changes
 
 - Extend `artwork-loans` to cover both incoming and outgoing loans.
-- Change the maximum initial loan duration from 3 calendar months to 6 calendar months.
+- Clarify that the initial loan duration remains up to 3 calendar months and the maximum total loan duration (including the one 3-month extension) is 6 calendar months.
 - Replace borrower-arranged insurance and transport with museum-covered insurance and transport.
 - Require the museum to select carriers from its approved fine-art carrier list.
 - Require a museum courier for works worth more than EUR 100,000.
@@ -44,4 +44,4 @@ None.
 - A work's insured value is the borrower-provided value used for insurance and courier decisions.
 - Regional heritage authorization is a recorded approval from the authority responsible for works leaving the region.
 - Personal data is limited to borrower identity and contact details needed to administer and communicate about the loan.
-- The existing one committee-approved extension of up to 3 calendar months remains in effect unless the new 6-month initial-duration rule explicitly changes it.
+- A loan's initial period is up to 3 calendar months, and with the one committee-approved extension of up to 3 calendar months, the total loan duration never exceeds 6 calendar months.

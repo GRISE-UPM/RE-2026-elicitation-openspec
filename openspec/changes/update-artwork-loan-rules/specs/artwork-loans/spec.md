@@ -3,15 +3,19 @@
 ## MODIFIED Requirements
 
 ### Requirement: Initial loan duration
-The system SHALL limit the initial duration of an approved incoming or outgoing artwork loan to no more than 6 calendar months from the agreed loan start date.
+The system SHALL limit the initial duration of an approved incoming or outgoing artwork loan to no more than 3 calendar months from the agreed loan start date, and SHALL limit the total loan duration (including any extension) to no more than 6 calendar months.
 
 #### Scenario: Initial duration is 3 months or less
-- **WHEN** an approved loan is scheduled for an initial period of 6 calendar months or less
-- **THEN** the system sets the agreed initial return date to the corresponding calendar date 6 months or less after the loan start
+- **WHEN** an approved loan is scheduled for an initial period of 3 calendar months or less
+- **THEN** the system sets the agreed initial return date to the corresponding calendar date 3 months or less after the loan start
 
 #### Scenario: Initial duration exceeds 3 months
-- **WHEN** staff attempt to approve or register an initial loan period longer than 6 calendar months
-- **THEN** the system rejects the loan period and requires an initial duration of no more than 6 calendar months
+- **WHEN** staff attempt to approve or register an initial loan period longer than 3 calendar months
+- **THEN** the system rejects the loan period and requires an initial duration of no more than 3 calendar months
+
+#### Scenario: Extension would exceed 6 months total
+- **WHEN** authorized staff attempt to extend a loan beyond a total duration of 6 calendar months from the original loan start date
+- **THEN** the system rejects the extension and requires a return date no later than 6 calendar months after the original loan start
 
 ### Requirement: Loan insurance and transport requirements
 The system SHALL require the museum to cover insurance and transport for an approved incoming or outgoing loan, SHALL charge the borrowing institution only the handling fee, and SHALL record the applicable insurance, carrier, and courier evidence.
