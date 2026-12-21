@@ -23,7 +23,6 @@ Second-interview findings refine loan timing, approval responsibilities, artwork
 
 - `loan-request-management`: Refine request timing and approval responsibilities.
 - `loan-document-preparation`: Refine required loan-agreement signatures.
-- `loan-lifecycle-management`: Refine the six-month maximum-period conflict as it relates to extensions.
 
 ## Impact
 

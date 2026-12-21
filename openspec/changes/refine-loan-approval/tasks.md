@@ -2,18 +2,18 @@
 
 ## 1. Request Timing and Period
 
-- [ ] 1.1 Add exhibition-opening dates to loan request validation; verify requests fewer than 30 days before opening are flagged.
+- [ ] 1.1 Record request receipt dates and exhibition opening dates; verify requests received fewer than 30 days before opening are flagged.
 - [ ] 1.2 Enforce a maximum initial loan period of six months and mark extension inclusion as unresolved; verify periods over six months are rejected without resolving extension policy.
 
 ## 2. Approval Responsibilities
 
 - [ ] 2.1 Implement curator approval and artwork-condition responsibility records; verify curator approval is retained and final approval remains restricted to the head of registrar.
-- [ ] 2.2 Implement committee and director approval records for high-value artwork above EUR 100,000; verify director approval remains outstanding until recorded and its exact stage remains unresolved.
+- [ ] 2.2 Record committee and director approvals for artworks valued above EUR 100,000; verify outstanding approvals are identified without assuming an unresolved approval stage.
 - [ ] 2.3 Preserve head-of-registrar final approval authority; verify ordinary registrar staff cannot perform final approval.
 
 ## 3. Agreement Signatures
 
-- [ ] 3.1 Update loan agreement records to identify the head-of-registrar museum signature and borrowing-institution signature; verify agreements cannot complete when either signature is missing.
+- [ ] 3.1 Implement recording of both required loan agreement signatures and verify incomplete signature status is reported.
 
 ## 4. Integration and Verification
 

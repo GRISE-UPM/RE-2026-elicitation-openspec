@@ -7,6 +7,7 @@ This refinement changes existing loan-request, agreement-preparation, and lifecy
 ## Goals / Non-Goals
 
 **Goals:**
+
 - Record the 30-day exhibition-opening notice requirement.
 - Enforce the six-month maximum period and preserve extension ambiguity.
 - Record curator approval and condition responsibility.
@@ -14,6 +15,7 @@ This refinement changes existing loan-request, agreement-preparation, and lifecy
 - Require both museum and borrower signatures on loan agreements.
 
 **Non-Goals:**
+
 - Choose whether extensions count toward the six-month maximum.
 - Choose the exact stage for director approval of high-value artwork.
 - Change the head of the registrar's office's final-approval authority.
@@ -22,23 +24,28 @@ This refinement changes existing loan-request, agreement-preparation, and lifecy
 ## Decisions
 
 ### Store separate approval records
+
 Committee, curator, director, and registrar-approval outcomes will remain distinguishable. The final approver field remains the head of the registrar's office.
 
 Alternatives considered:
+
 - One approval boolean: rejected because it loses required approval evidence and role boundaries.
 - Derive approval from request notes: rejected because approval stages need explicit records.
 
-### Preserve unresolved policy as state
-For extensions, the request may retain the six-month period and an unresolved inclusion flag. High-value approval will retain that director approval is required but not infer a stage.
+### Document unresolved policy questions
 
-Alternatives considered:
-- Assume extensions are included: rejected because the client leaves this unresolved.
-- Assume director approval occurs after committee approval: rejected because the exact stage is unresolved.
+The confirmed six-month limit applies to the initial loan period. Whether extensions are included in this limit remains unresolved.
+
+Director and committee approvals for high-value artworks will be recorded separately. Their exact positions in the approval workflow remain subject to stakeholder clarification.
+
+Request notice periods will be evaluated using the actual receipt date rather than the date of registration in the system.
 
 ### Require dual agreement signatures
+
 The agreement record will store a museum signature by the head of the registrar's office and a borrower signature on behalf of the borrowing institution.
 
 Alternatives considered:
+
 - Store a generic signed boolean: rejected because it does not identify both required signatories.
 - Add external borrower accounts: rejected because external user accounts are outside scope.
 
@@ -53,3 +60,7 @@ Alternatives considered:
 
 - Does the six-month maximum include approved extensions?
 - At what stage should director approval occur for artwork above EUR 100,000, relative to committee and head-of-registrar approval?
+- What should happen when a loan request is received fewer than 30 days before the exhibition opening?
+- Is curator approval mandatory for every loan?
+- Does the high-value director approval rule apply to initial loans, extensions, or both?
+- How should loan agreement signatures be recorded and verified?

@@ -3,70 +3,77 @@
 ## MODIFIED Requirements
 
 ### Requirement: Loan request registration
-The system SHALL allow registrar staff to register artwork loan requests received by email.
+
+The system SHALL allow registrar staff to register artwork loan requests received by email, including the actual request receipt date and planned exhibition opening date.
 
 #### Scenario: Loan request is registered
-- **WHEN** registrar staff register a request at least 30 days before the exhibition opening
+
+- **WHEN** registrar staff register a request with the borrowing institution, requested artwork, proposed loan period, receipt date, and exhibition opening date
 - **THEN** the system stores the request for review
 
-#### Scenario: Request is submitted too late
-- **WHEN** registrar staff register a request fewer than 30 days before the exhibition opening
-- **THEN** the system identifies the request as outside the required notice period
-
 #### Scenario: Request information is incomplete
+
 - **WHEN** registrar staff attempt to complete registration without the required request information
 - **THEN** the system identifies the missing information
 
-### Requirement: Final loan approval
-The system SHALL restrict final approval decisions to the head of the registrar's office.
-
-#### Scenario: Eligible request is approved
-- **WHEN** the head of the registrar's office approves an eligible request that satisfies the applicable approval conditions
-- **THEN** the system records the approval, approver, and decision outcome
-
-#### Scenario: Request is declined
-- **WHEN** the head of the registrar's office declines a loan request
-- **THEN** the system records the rejection and its reason
-
-#### Scenario: Unauthorized user attempts approval
-- **WHEN** a user without final approval authority attempts to approve a loan
-- **THEN** the system prevents the approval
-
 ## ADDED Requirements
 
-### Requirement: Maximum loan period
-The system SHALL enforce a maximum loan period of six months while preserving whether extensions are included as an unresolved policy question.
+### Requirement: Loan request notice period
 
-#### Scenario: Loan period is six months or less
-- **WHEN** a loan period, excluding any unresolved extension treatment, is six months or less
-- **THEN** the system allows the period to proceed to approval
+The system SHALL identify whether a loan request was received at least 30 days before the exhibition opening.
 
-#### Scenario: Loan period exceeds six months
-- **WHEN** a loan period exceeds six months
-- **THEN** the system prevents approval and identifies the maximum-period rule
+#### Scenario: Request satisfies the notice period
 
-#### Scenario: Maximum period and extensions conflict
-- **WHEN** staff evaluate whether an approved loan or extension remains within the six-month maximum
-- **THEN** the system preserves the extension-inclusion question for resolution without inventing a rule
+- **WHEN** the recorded receipt date is at least 30 days before the exhibition opening
+- **THEN** the system identifies the notice-period condition as satisfied
 
-### Requirement: Curator loan approval and condition responsibility
-Curators SHALL provide approval for loan requests and SHALL be responsible for the artwork's condition during the loan.
+#### Scenario: Request is received too late
 
-#### Scenario: Curator provides approval
-- **WHEN** a curator records approval for a loan
-- **THEN** the system retains the curator approval and condition responsibility
+- **WHEN** the recorded receipt date is fewer than 30 days before the exhibition opening
+- **THEN** the system identifies the request as not satisfying the required notice period
 
-#### Scenario: Curator records condition responsibility
-- **WHEN** an active loan is associated with a curator
-- **THEN** the system retains that curator's responsibility for the artwork's condition during the loan
+### Requirement: Maximum initial loan period
 
-### Requirement: High-value artwork director approval
-An artwork valued above EUR 100,000 SHALL require director approval in addition to committee approval, while the exact approval stage remains unresolved.
+The system SHALL restrict the initial loan period to a maximum of six months.
 
-#### Scenario: High-value artwork reaches approval
-- **WHEN** a loan for artwork valued above EUR 100,000 has committee approval but no recorded director approval
-- **THEN** the system identifies the outstanding director approval and does not mark final approval complete
+#### Scenario: Initial loan period is within the limit
 
-#### Scenario: High-value artwork has director approval
-- **WHEN** an artwork valued above EUR 100,000 has both committee and director approval
-- **THEN** the system retains both approvals and leaves the exact prior or subsequent stage documented as unresolved
+- **WHEN** the proposed initial loan period is six months or less
+- **THEN** the system identifies the duration condition as satisfied
+
+#### Scenario: Initial loan period exceeds the limit
+
+- **WHEN** the proposed initial loan period exceeds six months
+- **THEN** the system prevents approval of that loan period
+
+### Requirement: Curator loan approval
+
+The system SHALL allow curator approval to be recorded for artwork loan requests.
+
+#### Scenario: Curator approval is recorded
+
+- **WHEN** an authorized user records curator approval
+- **THEN** the system associates the approval and curator with the corresponding loan request
+
+### Requirement: Curator condition responsibility
+
+The system SHALL allow the curator responsible for the artwork's condition during a loan to be recorded.
+
+#### Scenario: Responsible curator is recorded
+
+- **WHEN** a curator is assigned responsibility for an artwork during a loan
+- **THEN** the system retains that responsibility in the corresponding loan record
+
+### Requirement: High-value artwork approval
+
+The system SHALL support recording the required director approval in addition to committee approval for artworks valued above EUR 100,000.
+
+#### Scenario: High-value artwork approval is incomplete
+
+- **WHEN** approval information is reviewed for an artwork valued above EUR 100,000 and either committee or director approval is missing
+- **THEN** the system identifies the outstanding approval
+
+#### Scenario: Required high-value approvals are recorded
+
+- **WHEN** committee and director approvals have been recorded for an artwork valued above EUR 100,000
+- **THEN** the system retains both approval decisions
