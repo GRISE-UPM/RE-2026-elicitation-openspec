@@ -11,9 +11,9 @@ Each question says the change it comes from and what the specs assume now.
 - [ ] Who sends works out, records returns and puts works on display? Any member of staff, or specific people?
   - From: `add-loan-return-and-condition`. Assumed: any museum staff member.
 - [ ] If you are away, can someone else approve or reject a loan?
-  - From: `add-loan-requests`. Assumed: no, only the head of the registrar's office.
-- [ ] Which committee decides extensions? Who sits on it? Are you on it?
-  - From: `add-loan-extensions`. Assumed: some users are marked as committee members.
+  - From: `add-loan-requests`, `update-loan-approval`. Assumed: no, only the head of the registrar's office. The same for the director and for a committee member who is away.
+- [ ] Is the committee that decides extensions the same loans committee that approves loans? Is the registrar's office member on it you or one of your staff?
+  - From: `add-loan-extensions`, `update-loan-approval`. Partly answered: the loans committee is the director, one member of the registrar's office and one curator. Assumed: the same committee decides extensions; the registrar's office member can be you or a staff member.
 - [ ] What does each person do in the system? For example, can curators or the director change a loan, or only look at it?
   - From: `add-users-and-documents`. Assumed: everyone can see every loan and attach documents; only the named roles make decisions.
 - [ ] Does each person have their own sign-in, or does an office share one?
@@ -26,11 +26,15 @@ Each question says the change it comes from and what the specs assume now.
 ## Documents
 
 - [ ] What documents do you attach to a loan? For example: the contract, insurance certificate, facility report, photos.
-  - From: `add-users-and-documents`. Assumed: any file.
+  - From: `add-users-and-documents`, `update-loan-documents-and-damage`. Partly answered: the loan agreement and the condition report. Assumed: any file, marked as loan agreement or other.
 - [ ] Should anyone be kept from seeing some documents?
   - From: `add-users-and-documents`. Assumed: every user can see every document.
 - [ ] Can a document be removed or replaced? By whom?
-  - From: `add-users-and-documents`. Assumed: no; documents can only be added.
+  - From: `add-users-and-documents`, `update-loan-documents-and-damage`. Partly answered: the head of the registrar's office can change a document. Assumed: changing uploads a new version and keeps the old one; no one can remove a document.
+- [ ] When you change a document, must the old version be kept? Should others be told it changed?
+  - From: `update-loan-documents-and-damage`. Assumed: old versions are kept; no one is told.
+- [ ] Can you also change a condition report, or an insurance certificate? If you change a certificate, do its dates and beneficiary need checking again?
+  - From: `update-loan-documents-and-damage`. Assumed: yes to condition reports, and the conservator compares with the latest one; a certificate's details stay as recorded until corrected.
 
 ## Loan requests
 
@@ -57,9 +61,62 @@ Each question says the change it comes from and what the specs assume now.
 - [ ] Can a borrower change or withdraw a request, or cancel an approved loan?
   - From: `add-loan-requests`. Assumed: no.
 - [ ] You mentioned arranging insurance and creating a loan agreement. Who does each, and what must they include? Must they be ready before a work leaves?
-  - From: interview 1 (Elena listed them as loan steps). Assumed: mentioned but not detailed; no requirement written yet.
-- [ ] Do you charge the borrower any fees?
-  - From: not discussed. Assumed: no requirement written.
+  - From: interview 1 (Elena listed them as loan steps), `add-loan-insurance-and-fees`. Partly answered for insurance: the museum pays it, it names the museum and must be in place before a work worth €10,000 or more leaves. Assumed: registrar's office staff record it; the loan agreement is still not covered.
+- [x] Do you charge the borrower any fees?
+  - From: `add-loan-insurance-and-fees`. Answered: the borrower pays only the museum's handling fee; the museum pays insurance and transport.
+
+## Loan approval
+
+- [ ] How does the committee reach its decision: must all three agree, or is a majority enough? Who writes the decision down?
+  - From: `update-loan-approval`. Assumed: the committee decides as one; any one member records its decision.
+- [ ] The committee meets once a month, but a request may arrive only thirty days before the opening. What if the meeting comes too late?
+  - From: `update-loan-approval`. Assumed: the system ignores meeting dates; a request simply waits for the committee.
+- [ ] Does "a work worth more than €100,000" mean any single work in the loan, or the total of all works in it?
+  - From: `update-loan-approval`. Assumed: any single work.
+- [ ] Where does a work's value come from, and what if it has none?
+  - From: `update-loan-approval`. Assumed: from the collections catalogue; a missing value is not covered.
+- [ ] The director sits on the committee. When a loan needs the director's approval, does the committee's approval count, or must the director approve separately?
+  - From: `update-loan-approval`. Assumed: separately.
+- [ ] Must the approvals come in a set order, for example you first, then the committee, then the director?
+  - From: `update-loan-approval`. Assumed: any order; one rejection rejects the loan.
+- [ ] Do loans you approved before this rule need the committee's approval too?
+  - From: `update-loan-approval`. Assumed: no; they stay approved.
+
+## Insurance and fees
+
+- [ ] How much is the handling fee? Is it the same for every loan, or does it depend on the number or value of the works? Who sets it?
+  - From: `add-loan-insurance-and-fees`. Assumed: staff enter the amount for each loan.
+- [ ] When must the borrower pay the fee? Can the works leave before it is paid?
+  - From: `add-loan-insurance-and-fees`. Assumed: no deadline; the works can leave before payment.
+- [ ] The cover runs until the work is back on its wall. What if the work goes into storage instead? How long after the return should the certificate last?
+  - From: `add-loan-insurance-and-fees`. Assumed: until forty-eight hours after the return date, when the work can first go back on display.
+- [ ] The cover starts when the work leaves its gallery. How long before it leaves the museum is a work taken down?
+  - From: `add-loan-insurance-and-fees`. Assumed: the cover must start no later than the day the work leaves the museum.
+- [ ] If a loan is extended or a work comes back late, what happens to its insurance? Who extends it?
+  - From: `add-loan-insurance-and-fees`. Assumed: the system shows the work as under-insured until staff record a new certificate.
+- [ ] Is one certificate enough for all the works in a loan, or do you need one per work?
+  - From: `add-loan-insurance-and-fees`. Assumed: one certificate can cover several works.
+- [ ] May a work worth less than €10,000 be insured anyway, if the borrower or the curator asks?
+  - From: `add-loan-insurance-and-fees`. Assumed: yes; it is allowed but not required.
+- [x] Do you need to record anything about transport besides its cost, such as the company, the dates or a courier?
+  - From: `add-loan-insurance-and-fees`, `add-loan-shipping`. Answered: the carrier, the courier, the crate, and the shipment and return dates.
+
+## Shipping
+
+- [ ] Who keeps the list of approved carriers? How does a carrier get on it or come off it?
+  - From: `add-loan-shipping`. Assumed: registrar's office staff add and remove carriers.
+- [ ] Is the shipment date the day you plan to send the works, or the day they actually leave? Must it be a set number of days before the opening?
+  - From: `add-loan-shipping`. Assumed: the planned date, any day before the opening; the actual day each work leaves is recorded separately.
+- [ ] Does the whole loan travel on one day with one carrier, or can its works travel separately?
+  - From: `add-loan-shipping`. Assumed: one carrier and one shipment date per loan.
+- [ ] Who can be a courier? Must it be a conservator or a curator? Does the courier also travel back with the work?
+  - From: `add-loan-shipping`. Assumed: any museum user; only the outward trip is checked.
+- [ ] Can one courier travel with several valuable works in the same loan?
+  - From: `add-loan-shipping`. Assumed: yes; a courier is named for each work, and it can be the same person.
+- [ ] "Only works over €200,000 travel in climate-controlled crates": is it forbidden for cheaper works, or just not required? What if a curator asks for one for a fragile work?
+  - From: `add-loan-shipping`. Assumed: forbidden for works worth €200,000 or less.
+- [ ] Is the €100,000 for a courier the value of each work, or of all the works in the loan together?
+  - From: `add-loan-shipping`. Assumed: each work.
 
 ## Extensions
 
@@ -86,18 +143,26 @@ Each question says the change it comes from and what the specs assume now.
 - [ ] What happens after a damage report, or a late one? Does the work come back early? Who pays?
   - From: `add-loan-return-and-condition`. Assumed: the report is recorded and late ones are marked; nothing more.
 - [ ] What happens when the conservator finds new damage on return?
-  - From: `add-loan-return-and-condition`. Assumed: the finding is recorded; nothing more.
+  - From: `add-loan-return-and-condition`, `update-loan-documents-and-damage`. Partly answered: the conservator restores the work. Assumed: the work shows as awaiting restoration until the conservator records it restored.
+- [ ] Can a damaged work still go on display or on another loan before it is restored?
+  - From: `update-loan-documents-and-damage`. Assumed: yes; the system only shows it as awaiting restoration.
+- [ ] If a work is damaged while on loan, does the conservator restore it at the borrower's or after it comes back? Does the conservator travel?
+  - From: `update-loan-documents-and-damage`. Assumed: not defined; the conservator records the restoration whenever it is done.
+- [ ] What should the conservator write down about a restoration? For example, dates, what was done, photos, cost.
+  - From: `update-loan-documents-and-damage`. Assumed: the date and a description.
+- [ ] Is there only one conservator? If the damage is beyond them, can someone outside the museum restore the work?
+  - From: `update-loan-documents-and-damage`. Assumed: only the museum's conservator records restorations.
 - [ ] Must the conservator check a returned work before it can go on display?
   - From: `add-loan-return-and-condition`. Assumed: no; only the forty-eight hours' rest blocks display.
 
 ## Returns
 
 - [ ] What happens if a work comes back after its return date?
-  - From: `add-loan-return-and-condition`. Assumed: nothing; the return is recorded.
+  - From: `add-loan-return-and-condition`, `add-loan-history-and-reports`. Assumed: the return is recorded; while it is late, the work counts as overdue in the reports. Nothing else happens.
 - [ ] Does the forty-eight hours' rest also apply to works going into storage, or only to display?
   - From: `add-loan-return-and-condition`. Assumed: only display.
 - [ ] Do you track a work while it travels, or only when it leaves and when it comes back?
-  - From: `add-loan-return-and-condition`. Assumed: only leaving and coming back.
+  - From: `add-loan-return-and-condition`, `add-loan-shipping`. Assumed: only leaving and coming back; the carrier and shipment date are recorded, not the journey.
 
 ## Tracking
 
@@ -108,13 +173,32 @@ Each question says the change it comes from and what the specs assume now.
 - [ ] Which loan states do you use day to day? Are there others, such as "cancelled" or "in preparation"?
   - From: `add-loan-tracking-and-integrations`. Assumed: pending a decision, approved, rejected, out on loan, returned.
 
+## History and reports
+
+- [ ] Should the list of all loans also show requests that were rejected or are still waiting for a decision?
+  - From: `add-loan-history-and-reports`. Assumed: it lists every loan, and dates are blank until they happen.
+- [ ] By "the date it was lent", do you mean the day the work left the museum, or the day the exhibition opened?
+  - From: `add-loan-history-and-reports`. Assumed: the day the work left the museum.
+- [ ] Should the list also show the planned return date, so you can see which works are due back soon?
+  - From: `add-loan-history-and-reports`. Assumed: only the dates lent and returned.
+- [ ] Is a work overdue the day after its return date, or do you allow a few days' grace?
+  - From: `add-loan-history-and-reports`. Assumed: the day after, with no grace.
+- [ ] Should "how many have been returned" count all time, this year, or a period you choose?
+  - From: `add-loan-history-and-reports`. Assumed: all time.
+- [ ] Do you need the reports split by borrower or by work, or printed for someone such as the director?
+  - From: `add-loan-history-and-reports`. Assumed: only the three totals, on screen.
+- [ ] How long must the loan history be kept? May old loans ever be deleted?
+  - From: `add-loan-history-and-reports`. Assumed: kept for ever; never deleted.
+- [ ] Do you need to enter loans from before the system, for example from paper records?
+  - From: `add-loan-history-and-reports`. Assumed: no; the history starts with the system.
+
 ## Other systems
 
 - [ ] What does the loan system need from the collections catalogue? Only a work's number and title, or more, such as its value or location?
-  - From: `add-loan-tracking-and-integrations`. Assumed: the list of works and their details, read only.
+  - From: `add-loan-tracking-and-integrations`, `update-loan-approval`. Assumed: the list of works and their details, read only, including each work's value in euros.
 - [ ] Should the loan system ever change the catalogue, for example to mark a work as out on loan?
   - From: `add-loan-tracking-and-integrations`. Assumed: no.
 - [ ] What should the loan system and the accounting system tell each other? For example, fees, insurance costs or transport costs.
-  - From: `add-loan-tracking-and-integrations`. Assumed: nothing yet; no requirement written.
+  - From: `add-loan-tracking-and-integrations`, `add-loan-insurance-and-fees`. Assumed: nothing yet; fees and costs are recorded only in the loan system.
 - [ ] If the catalogue cannot be reached, should work on loans stop or carry on?
   - From: `add-loan-tracking-and-integrations`. Assumed: not defined.
