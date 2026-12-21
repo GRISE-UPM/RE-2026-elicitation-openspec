@@ -69,8 +69,8 @@ Each question says the change it comes from and what the specs assume now.
 
 - [ ] Who gives the final approval of a loan?
   - From: `update-loan-approval`. Contradiction in interview 2: Elena said the curators decide, then that the loans committee approves every loan, and several times that she, the head of the registrar's office, approves every loan. Assumed: the head and the committee, plus the director above €100,000.
-- [ ] Where is each work's value kept? In the collections catalogue?
-  - From: `update-loan-approval`, `add-loan-insurance-and-fees`, `add-loan-shipping`. Assumed: each work has a recorded value.
+- [ ] Where is each work's value kept? In the collections catalogue? What if a work has no value?
+  - From: `update-loan-approval`, `add-loan-insurance-and-fees`, `add-loan-shipping`. Assumed: each work has a recorded value; where it is kept and a missing value are not defined.
 
 - [ ] How does the committee reach its decision: must all three agree, or is a majority enough? Who writes the decision down?
   - From: `update-loan-approval`. Assumed: the committee decides as one; any one member records its decision.
@@ -78,8 +78,6 @@ Each question says the change it comes from and what the specs assume now.
   - From: `update-loan-approval`. Assumed: the system ignores meeting dates; a request simply waits for the committee.
 - [ ] Does "a work worth more than €100,000" mean any single work in the loan, or the total of all works in it?
   - From: `update-loan-approval`. Assumed: any single work.
-- [ ] Where does a work's value come from, and what if it has none?
-  - From: `update-loan-approval`. Assumed: from the collections catalogue; a missing value is not covered.
 - [ ] The director sits on the committee. When a loan needs the director's approval, does the committee's approval count, or must the director approve separately?
   - From: `update-loan-approval`. Assumed: separately.
 - [ ] Must the approvals come in a set order, for example you first, then the committee, then the director?
@@ -157,7 +155,7 @@ Each question says the change it comes from and what the specs assume now.
 - [ ] If a work is damaged while on loan, does the conservator restore it at the borrower's or after it comes back? Does the conservator travel?
   - From: `update-loan-documents-and-damage`. Assumed: not defined; the conservator records the restoration whenever it is done.
 - [ ] What should the conservator write down about a restoration? For example, dates, what was done, photos, cost.
-  - From: `update-loan-documents-and-damage`. Assumed: the date and a description.
+  - From: `update-loan-documents-and-damage`. Assumed: the date only.
 - [ ] Is there only one conservator? If the damage is beyond them, can someone outside the museum restore the work?
   - From: `update-loan-documents-and-damage`. Assumed: only the museum's conservator records restorations.
 - [ ] Must the conservator check a returned work before it can go on display?
