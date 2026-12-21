@@ -10,7 +10,7 @@ The museum must know who pays for each loan and must not let a valuable work tra
 - Staff record each loan's handling fee, insurance cost and transport cost. The borrower is never charged for insurance or transport.
 - A work worth €10,000 or more cannot leave without an insurance certificate. A work worth less can travel without one.
 - The certificate must name the museum as the beneficiary.
-- The cover must run from when the work leaves its gallery until it is back on its wall. The system checks the cover dates against the loan's dates and shows works whose cover ends too early, for example after an extension.
+- The cover must run from when the work leaves its gallery until it is back on its wall.
 
 ## Capabilities
 
@@ -25,7 +25,8 @@ None. The insurance check at departure is added next to the condition report che
 
 ## Impact
 
-- Uses each work's value from the collections catalogue, as `update-loan-approval` does.
+- Needs each work's value, as `update-loan-approval` does.
+- Open question: Elena said that the borrower's insurer pays for restoring damage, but also that the museum pays the insurance. See `openspec/questions-interview-2.md`.
 - Uses the return date (`loan-requests`), the departure and return records (`loan-condition`, `loan-returns`), and extensions (`loan-extensions`).
 - The certificate file is attached to the loan as a document (`loan-documents`).
 - Nothing is sent to the accounting system yet.
