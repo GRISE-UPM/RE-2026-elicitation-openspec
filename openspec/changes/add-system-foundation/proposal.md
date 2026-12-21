@@ -17,7 +17,6 @@ The museum needs a controlled internal foundation that maps staff responsibiliti
 
 - `staff-access-control`: Assign internal museum staff to role-based access without inventing external user accounts or additional permissions.
 - `record-migration`: Import existing artwork and loan records from spreadsheets into the system with validation and reconciliation.
-- `system-quality`: Establish the museum's usability, responsiveness, and reliability expectations with measurable targets to be confirmed.
 
 ### Modified Capabilities
 

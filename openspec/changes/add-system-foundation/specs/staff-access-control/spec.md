@@ -2,53 +2,57 @@
 
 ## Purpose
 
-Provides role-based access for the museum's internal registrar staff, curators, conservator, and director according to responsibilities already defined by the loan workflow.
+Supports internal museum staff access according to their assigned responsibilities.
 
 ## ADDED Requirements
 
-### Requirement: Internal staff roles
-The system SHALL represent internal users in the museum-defined staff roles: registrar staff, curator, conservator, and director.
+### Requirement: Internal staff role assignment
 
-#### Scenario: Museum staff account is identified
-- **WHEN** an internal museum staff member signs in
-- **THEN** the system applies the staff member's assigned museum role
+The system SHALL allow internal museum users to be assigned roles according to their responsibilities.
 
-#### Scenario: Additional role is proposed
-- **WHEN** a role not used by an existing museum responsibility is configured
-- **THEN** the system rejects the role as outside the specified internal role set
+#### Scenario: Internal staff member is assigned a role
 
-### Requirement: Registrar staff operational access
-The system SHALL allow three registrar office staff roles to perform the operational responsibilities specified for registrar staff.
+- **WHEN** a museum staff member is assigned a registrar, curator, conservator, or director role
+- **THEN** the system associates the assigned role with that user
 
-#### Scenario: Registrar manages loan operations
-- **WHEN** a registrar staff member performs a specified registrar operation
-- **THEN** the system permits the operation according to the existing loan responsibilities
+### Requirement: Role-based authorization
 
-#### Scenario: Registrar performs final loan approval
-- **WHEN** a registrar staff member attempts the head-of-registrar-only approval decision
-- **THEN** the system does not treat ordinary registrar staff as the final approver unless that staff responsibility is explicitly assigned
+The system SHALL restrict access to protected operations according to the user's assigned responsibilities.
 
-### Requirement: Curator and conservator access
-The system SHALL allow four curators to provide the curator input specified in the loan process and SHALL allow the one conservator to perform condition reviews and reports.
+#### Scenario: Authorized operation is requested
 
-#### Scenario: Curator provides loan input
-- **WHEN** a curator provides input for a loan review or approval
-- **THEN** the system records the curator input without granting final approval authority
+- **WHEN** a museum user attempts an operation permitted by their assigned responsibilities
+- **THEN** the system permits the operation
 
-#### Scenario: Conservator performs condition review
-- **WHEN** the conservator completes a pre-departure or return condition review
-- **THEN** the system records the review under the conservator responsibility
+#### Scenario: Unauthorized operation is requested
 
-### Requirement: Director consultation access
-The system SHALL allow the museum director to participate in final loan approval through the consultation responsibility already specified.
+- **WHEN** a museum user attempts an operation outside their assigned responsibilities
+- **THEN** the system denies the operation
 
-#### Scenario: Director consultation is recorded
-- **WHEN** the director provides consultation for a pending final approval
-- **THEN** the system records the consultation without granting registrar approval authority
+### Requirement: Head-of-registrar approval authority
 
-### Requirement: No external user accounts
-The system SHALL limit user accounts to the specified internal museum staff roles and SHALL NOT create borrowing-institution or other external user accounts.
+The system SHALL distinguish final loan approval authority from ordinary registrar staff responsibilities.
 
-#### Scenario: External borrower account is requested
-- **WHEN** an external borrower requests a system account
-- **THEN** the system does not create an account unless a separately authorized capability is introduced
+#### Scenario: Head of the registrar's office approves a loan
+
+- **WHEN** the authorized head of the registrar's office performs a final approval operation
+- **THEN** the system permits the operation subject to the applicable loan approval conditions
+
+#### Scenario: Ordinary registrar attempts final approval
+
+- **WHEN** a registrar staff member without final approval authority attempts to approve a loan
+- **THEN** the system denies the operation
+
+### Requirement: Preservation of existing responsibilities
+
+The system SHALL preserve the responsibility boundaries defined by the artwork, loan request, preparation, and lifecycle specifications.
+
+#### Scenario: Conservator performs a condition assessment
+
+- **WHEN** an authorized conservator records an artwork condition assessment
+- **THEN** the system permits the assessment to be recorded
+
+#### Scenario: Registrar performs a loan operation
+
+- **WHEN** authorized registrar staff perform an operation assigned to their responsibilities
+- **THEN** the system permits the operation
