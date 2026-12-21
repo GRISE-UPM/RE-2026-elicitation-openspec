@@ -2,16 +2,19 @@
 
 ## Why
 
-Second-interview findings add return accountability, loss and damage remedies, handling costs, and an arrival condition record to the existing loan lifecycle and preparation specifications.
+Second-interview findings extend the museum loan management process with financial obligations, artwork loss and damage remedies, and arrival condition documentation.
 
 ## What Changes
 
-- Record EUR 100 per-day late-return fees while retaining unresolved retrospective-extension treatment.
-- Record that the borrower pays the museum handling fee, without inventing an unspecified amount or calculation.
-- Record that a lost artwork is replaced with an equivalent artwork, without inventing equivalence criteria.
-- Record borrower-selected restoration providers and borrower-insurer payment for damage, while documenting uninsured restoration costs as unresolved.
-- Add a borrower-prepared arrival condition report with photographs, distinct from the pre-departure condition report.
-- Preserve the existing 24-hour damage-reporting rule and conservator return assessment.
+- Record late-return fees of EUR 100 per overdue day.
+- Record borrower responsibility for the museum's handling fee.
+- Record the borrower's obligation to provide an equivalent artwork when a borrowed artwork is lost.
+- Record the restoration provider selected by the borrower.
+- Record the borrower's insurer as responsible for insured artwork restoration costs.
+- Retain borrower-prepared arrival condition reports with photographs.
+- Distinguish arrival condition reports from pre-departure condition reports.
+- Preserve existing damage-reporting and conservator return-assessment requirements.
+- Document unresolved financial and operational questions.
 
 ## Capabilities
 
@@ -21,9 +24,11 @@ Second-interview findings add return accountability, loss and damage remedies, h
 
 ### Modified Capabilities
 
-- `loan-lifecycle-management`: Add late-return fees, handling fees, loss/damage outcomes, and arrival damage reporting.
-- `loan-document-preparation`: Add arrival condition reporting and distinguish it from pre-departure documentation.
+- `loan-lifecycle-management`: Extend loan lifecycle management with late-return fees, handling fees, artwork replacement, restoration provider selection, and restoration cost responsibility.
+- `loan-document-preparation`: Add borrower-prepared arrival condition reports with photographs.
 
 ## Impact
 
-The change modifies existing lifecycle and preparation specifications and adds no external payment or restoration integration. It leaves late-fee treatment, equivalent-artwork criteria, handling-fee calculation, uninsured restoration costs, and condition-report responsibilities open.
+This change extends existing loan lifecycle and document preparation capabilities without introducing external payment processing, borrower accounts, or insurance provider integrations.
+
+Unresolved questions regarding extension-related late fees, handling fee calculation, equivalent artwork criteria, uninsured restoration costs, and report validation responsibilities remain subject to stakeholder clarification.

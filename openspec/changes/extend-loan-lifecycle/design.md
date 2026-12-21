@@ -2,66 +2,101 @@
 
 ## Context
 
-This refinement updates existing lifecycle and document-preparation capabilities. It adds late-return and loss/damage outcomes plus a borrower arrival condition report while preserving the 24-hour damage report rule and conservator return comparison.
+This change extends the existing loan-lifecycle-management and loan-document-preparation capabilities using the remaining findings from the second client interview.
+
+Existing requirements concerning loan extensions, artwork location, loan history, damage reporting, return assessment, and loan closure remain applicable.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Record EUR 100 per-overdue-day late-return fees.
-- Record borrower responsibility for museum handling fees without defining the amount or formula.
-- Record lost-artwork replacement and damaged-artwork restoration outcomes.
-- Distinguish the borrower arrival condition report from the pre-departure report.
-- Preserve existing damage-timing and conservator assessment requirements.
+
+- Calculate late-return fees using the confirmed rate of EUR 100 per overdue day.
+- Record borrower responsibility for museum handling fees.
+- Record lost-artwork replacement obligations.
+- Record borrower-selected restoration providers.
+- Record the borrower's insurer as responsible for insured restoration costs.
+- Retain borrower-prepared arrival condition reports and photographs.
+- Preserve existing condition reports and return assessments.
 
 **Non-Goals:**
-- Choose treatment of retrospective extensions for late-fee calculation.
+
+- Define an unsupported handling-fee amount or formula.
 - Define equivalence criteria for replacement artwork.
-- Define handling-fee amounts or calculation rules.
-- Assign uninsured restoration costs.
-- Decide which museum or borrower role prepares or validates arrival reports.
+- Automatically determine liability for uninsured restoration.
+- Resolve contradictory extension deadlines.
+- Implement payment processing or insurance provider integrations.
+- Create external borrower accounts.
 
 ## Decisions
 
-### Record separate lifecycle outcomes
-Late return, handling fee, lost artwork, and damaged artwork will have separate lifecycle records linked to the loan and artwork. The records preserve each responsibility without changing existing location or loan-history behavior.
+### Record late-return fees
 
-Alternatives considered:
-- One free-text incident field: rejected because late fees, replacement, and restoration need separate follow-up.
-- Derive outcomes from existing damage reports only: rejected because lost and damaged outcomes have distinct remedies.
+The daily late-return fee is EUR 100.
 
-### Keep fee calculations explicit and unresolved where unspecified
-Late-return fee calculation will use EUR 100 for each recorded overdue day. Handling fees will record borrower responsibility but leave amount and calculation fields unresolved.
+The fee will be calculated using the confirmed number of overdue days.
 
-Alternatives considered:
-- Invent a handling-fee formula: rejected because no amount or formula was supplied.
-- Apply a generic fee to every overdue loan: rejected because only late returns have the EUR 100 per-day rule.
+The procedure for determining chargeable overdue days in cases involving retrospective extensions remains subject to stakeholder clarification.
 
-### Distinguish condition reports by lifecycle stage
-The pre-departure report remains owned by existing document preparation. An arrival report will be a separate record with photographs associated with the same loan. Conservator return assessment will compare the returned artwork against the pre-departure report.
+### Record handling fee responsibility
 
-Alternatives considered:
-- Combine arrival and pre-departure reports: rejected because the client requires separate records.
-- Assign report responsibilities now: rejected because the responsible completion and validation roles remain unresolved.
+The borrowing institution will be recorded as responsible for the museum's handling fee.
 
-### Track restoration provider and insurer separately
-Damage remediation will retain the borrower-selected provider and the borrower's insurer payment responsibility for insured restoration. Uninsured or unclear cost responsibility remains unresolved.
+The client has not specified the amount, calculation method, or payment deadline.
 
-Alternatives considered:
-- Automatically select a museum provider: rejected because the borrower selects the provider.
-- Infer insurer payment for all damage: rejected because uninsured restoration costs remain unresolved.
+### Record lost artwork replacement obligations
+
+A recorded loss of an artwork will be associated with the borrower's obligation to provide an equivalent replacement artwork.
+
+Equivalence criteria, replacement approval authority, and alternative compensation procedures remain unresolved.
+
+### Record restoration responsibilities separately
+
+Restoration records will identify the provider selected by the borrower.
+
+The borrower's insurer will be recorded as responsible for restoration costs covered by the borrower's insurance.
+
+Uninsured restoration costs and insurance coverage disputes require further clarification.
+
+### Distinguish condition report stages
+
+The pre-departure condition report will remain associated with the loan documentation.
+
+The borrower prepares an arrival condition report with photographs when the artwork arrives at the borrowing institution.
+
+Registrar staff will record the received arrival report and photographs separately from the pre-departure report.
+
+The conservator's existing return assessment will continue to compare the returned artwork with its pre-departure condition report.
+
+The exact procedures for submitting and validating arrival condition reports remain subject to clarification.
 
 ## Risks / Trade-offs
 
-- **Late fees overlap unresolved retrospective extensions** → Preserve extension and overdue records and defer the fee start/end rule.
-- **Handling fee calculation is unknown** → Store responsibility now but leave amount and formula fields open.
-- **Equivalent artwork criteria are unknown** → Record replacement is required without approving or rejecting a candidate.
-- **Arrival report responsibility is unknown** → Preserve both preparation and validation fields as unresolved.
-- **Uninsured restoration status is unknown** → Do not assign a payer without evidence.
+- Retrospective extensions may affect the number of chargeable overdue days.
+- Partial overdue days and fee exceptions have not been defined.
+- Handling fee amounts and calculation methods are unknown.
+- Equivalent artwork replacement criteria have not been established.
+- Restoration may involve expenses not covered by insurance.
+- Arrival condition reports may be incomplete or received late.
+- Historical condition documentation must remain distinguishable across the loan lifecycle.
 
 ## Open Questions
 
-- How are late fees handled when a retrospective or otherwise late extension changes the agreed return date?
-- What criteria determine whether replacement artwork is equivalent to lost artwork?
-- What is the museum handling fee amount and how is it calculated?
-- Who pays restoration costs when the borrower's insurer does not cover them or the artwork is uninsured?
-- Which museum or borrower role prepares, reviews, and validates the arrival condition report with photographs?
+- How are late-return fees affected by extensions approved after the original return date?
+- How are partial overdue days calculated?
+- Does the late-return fee apply separately to each artwork in a multi-artwork loan?
+- Are there exceptions to the EUR 100 daily late-return fee?
+- What is the amount and calculation method of the museum's handling fee?
+- When must the handling fee be paid?
+- Who determines whether a replacement artwork is equivalent to the lost artwork?
+- What happens if an equivalent replacement artwork cannot be provided?
+- Who pays for restoration when the artwork is uninsured or the insurer does not cover the damage?
+- Who prepares the original pre-departure condition report?
+- Who reviews and validates the borrower-prepared arrival condition report?
+- What is the deadline for submitting the arrival condition report and photographs to the museum?
+- From which event is the existing 24-hour damage-reporting deadline calculated?
+
+## Migration Plan
+
+Extend the existing loan lifecycle and document preparation records to support late-return fees, handling fees, loss obligations, restoration responsibilities, and arrival condition documentation.
+
+Preserve previously recorded loan history, movement events, damage reports, condition reports, and conservator return assessments.
