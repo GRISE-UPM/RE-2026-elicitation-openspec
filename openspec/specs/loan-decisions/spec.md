@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Lets the head of the registrar's office approve or reject each loan request, and nobody else.
+Lets the head of the registrar's office, the loans committee and, for works worth more than €100,000, the director approve or reject each loan request.
 
 ## Requirements
 

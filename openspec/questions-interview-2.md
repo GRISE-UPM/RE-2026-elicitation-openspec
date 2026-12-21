@@ -11,7 +11,7 @@ Each question says the change it comes from and what the specs assume now.
 - [ ] Who sends works out, records returns and puts works on display? Any member of staff, or specific people?
   - From: `add-loan-return-and-condition`. Assumed: any museum staff member.
 - [ ] If you are away, can someone else approve or reject a loan?
-  - From: `add-loan-requests`, `update-loan-approval`. Assumed: no, only the head of the registrar's office. The same for the director and for a committee member who is away.
+  - From: `add-loan-requests`, `update-loan-approval`. Assumed: no; each needed approval (the head, the committee and, above €100,000, the director) must be given by that person or body.
 - [ ] Is the committee that decides extensions the same loans committee that approves loans? Is the registrar's office member on it you or one of your staff?
   - From: `add-loan-extensions`, `update-loan-approval`. Partly answered: the loans committee is the director, one member of the registrar's office and one curator. Assumed: the same committee decides extensions; the registrar's office member can be you or a staff member.
 - [ ] What does each person do in the system? For example, can curators or the director change a loan, or only look at it?
@@ -30,7 +30,7 @@ Each question says the change it comes from and what the specs assume now.
 - [ ] Should anyone be kept from seeing some documents?
   - From: `add-users-and-documents`. Assumed: every user can see every document.
 - [ ] Can a document be removed or replaced? By whom?
-  - From: `add-users-and-documents`, `update-loan-documents-and-damage`. Partly answered: the head of the registrar's office can change a document. Assumed: changing uploads a new version and keeps the old one; no one can remove a document.
+  - From: `add-users-and-documents`, `update-loan-documents-and-damage`. Partly answered: the head of the registrar's office can change a document. Assumed: the head can change a document; the specs do not say whether old versions are kept, whether anyone else can change one, or whether a document can be removed.
 - [ ] When you change a document, must the old version be kept? Should others be told it changed?
   - From: `update-loan-documents-and-damage`. Assumed: old versions are kept; no one is told.
 - [ ] Can you also change a condition report, or an insurance certificate? If you change a certificate, do its dates and beneficiary need checking again?
@@ -83,7 +83,7 @@ Each question says the change it comes from and what the specs assume now.
 - [ ] The director sits on the committee. When a loan needs the director's approval, does the committee's approval count, or must the director approve separately?
   - From: `update-loan-approval`. Assumed: separately.
 - [ ] Must the approvals come in a set order, for example you first, then the committee, then the director?
-  - From: `update-loan-approval`. Assumed: any order; one rejection rejects the loan.
+  - From: `update-loan-approval`. Assumed: no set order in the specs; a rejection by any of them rejects the loan.
 - [ ] Do loans you approved before this rule need the committee's approval too?
   - From: `update-loan-approval`. Assumed: no; they stay approved.
 
@@ -97,11 +97,11 @@ Each question says the change it comes from and what the specs assume now.
 - [ ] When must the borrower pay the fee? Can the works leave before it is paid?
   - From: `add-loan-insurance-and-fees`. Assumed: no deadline; the works can leave before payment.
 - [ ] The cover runs until the work is back on its wall. What if the work goes into storage instead? How long after the return should the certificate last?
-  - From: `add-loan-insurance-and-fees`. Assumed: until forty-eight hours after the return date, when the work can first go back on display.
+  - From: `add-loan-insurance-and-fees`. Assumed: until the work is back on its wall, as Elena said; the specs do not set a date.
 - [ ] The cover starts when the work leaves its gallery. How long before it leaves the museum is a work taken down?
   - From: `add-loan-insurance-and-fees`. Assumed: the cover must start no later than the day the work leaves the museum.
 - [ ] If a loan is extended or a work comes back late, what happens to its insurance? Who extends it?
-  - From: `add-loan-insurance-and-fees`. Assumed: the system shows the work as under-insured until staff record a new certificate.
+  - From: `add-loan-insurance-and-fees`. Assumed: not defined in the specs.
 - [ ] Is one certificate enough for all the works in a loan, or do you need one per work?
   - From: `add-loan-insurance-and-fees`. Assumed: one certificate can cover several works.
 - [ ] May a work worth less than €10,000 be insured anyway, if the borrower or the curator asks?
@@ -112,9 +112,9 @@ Each question says the change it comes from and what the specs assume now.
 ## Shipping
 
 - [ ] Who keeps the list of approved carriers? How does a carrier get on it or come off it?
-  - From: `add-loan-shipping`. Assumed: registrar's office staff add and remove carriers.
+  - From: `add-loan-shipping`. Assumed: the system keeps the list; who changes it is not defined.
 - [ ] Is the shipment date the day you plan to send the works, or the day they actually leave? Must it be a set number of days before the opening?
-  - From: `add-loan-shipping`. Assumed: the planned date, any day before the opening; the actual day each work leaves is recorded separately.
+  - From: `add-loan-shipping`. Assumed: the planned date, with no rule about the opening; the actual day each work leaves is recorded separately.
 - [ ] Does the whole loan travel on one day with one carrier, or can its works travel separately?
   - From: `add-loan-shipping`. Assumed: one carrier and one shipment date per loan.
 - [ ] Who can be a courier? Must it be a conservator or a curator? Does the courier also travel back with the work?
@@ -151,9 +151,9 @@ Each question says the change it comes from and what the specs assume now.
 - [ ] What happens after a damage report, or a late one? Does the work come back early? Who pays?
   - From: `add-loan-return-and-condition`. Assumed: the report is recorded and late ones are marked; nothing more.
 - [ ] What happens when the conservator finds new damage on return?
-  - From: `add-loan-return-and-condition`, `update-loan-documents-and-damage`. Partly answered: the conservator restores the work. Assumed: the work shows as awaiting restoration until the conservator records it restored.
+  - From: `add-loan-return-and-condition`, `update-loan-documents-and-damage`. Partly answered: the conservator restores the work. Assumed: the conservator records the restoration and its date.
 - [ ] Can a damaged work still go on display or on another loan before it is restored?
-  - From: `update-loan-documents-and-damage`. Assumed: yes; the system only shows it as awaiting restoration.
+  - From: `update-loan-documents-and-damage`. Assumed: not defined in the specs.
 - [ ] If a work is damaged while on loan, does the conservator restore it at the borrower's or after it comes back? Does the conservator travel?
   - From: `update-loan-documents-and-damage`. Assumed: not defined; the conservator records the restoration whenever it is done.
 - [ ] What should the conservator write down about a restoration? For example, dates, what was done, photos, cost.
