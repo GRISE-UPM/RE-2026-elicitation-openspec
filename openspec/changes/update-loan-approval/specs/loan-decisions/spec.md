@@ -25,12 +25,6 @@ The system SHALL let only the head of the registrar's office, committee members 
 - **THEN** the system refuses the action
 - **AND** the request stays pending a decision
 
-#### Scenario: Director decides a loan that does not need the director
-- **GIVEN** a loan request pending a decision whose works are all worth €100,000 or less
-- **WHEN** the director tries to approve it as director
-- **THEN** the system refuses the action
-- **AND** says that this loan does not need the director's approval
-
 ## ADDED Requirements
 
 ### Requirement: The committee decides every loan
@@ -48,34 +42,28 @@ The system SHALL let a committee member record the loans committee's approval or
 - **THEN** the system records the request as rejected
 
 ### Requirement: Director approves loans of works over €100,000
-A loan request that names any work worth more than €100,000 SHALL also need the director's approval. The system SHALL take each work's value from the collections catalogue.
+A loan request that names any work worth more than €100,000 SHALL also need the director's approval.
 
 #### Scenario: Loan of a work worth €150,000
-- **GIVEN** a loan request naming a work the catalogue values at €150,000
+- **GIVEN** a loan request naming a work worth €150,000
 - **AND** the head and the committee have approved it
 - **WHEN** a user looks at the request
 - **THEN** the system shows it as pending a decision, awaiting the director
 
 #### Scenario: Loan of a work worth exactly €100,000
-- **GIVEN** a loan request whose only work the catalogue values at €100,000
+- **GIVEN** a loan request whose only work is worth €100,000
 - **WHEN** the head and the committee approve it
 - **THEN** the system records the request as approved
 
 #### Scenario: Director rejects a valuable loan
-- **GIVEN** a loan request naming a work the catalogue values at €150,000, pending a decision
+- **GIVEN** a loan request naming a work worth €150,000, pending a decision
 - **WHEN** the director rejects it
 - **THEN** the system records the request as rejected
 
 ### Requirement: A loan is approved when all its approvals are given
-The system SHALL record a loan request as approved only once every approval it needs is given, in any order. Any one rejection SHALL reject the request, and the system SHALL then accept no further decisions on it.
+The system SHALL record a loan request as approved only once every approval it needs is given. A rejection by any of them SHALL reject the request.
 
 #### Scenario: Last approval arrives
 - **GIVEN** a loan request naming a work worth €150,000, approved by the committee and the director
 - **WHEN** the head of the registrar's office approves it
 - **THEN** the system records the request as approved
-
-#### Scenario: Decision after a rejection
-- **GIVEN** a loan request the committee has rejected
-- **WHEN** the head of the registrar's office tries to approve it
-- **THEN** the system refuses the action
-- **AND** the request stays rejected

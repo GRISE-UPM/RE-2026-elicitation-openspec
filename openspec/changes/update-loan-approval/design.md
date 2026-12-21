@@ -19,7 +19,6 @@ Today a loan request has one decision, by the head of the registrar's office. Us
 - **One approval record per approver kind.** Store a list of decisions on each request: `head`, `committee`, `director`, each approved or rejected, with who and when. The request state comes from the list. Alternative: extra status values such as "awaiting committee". Rejected: it adds states that other capabilities would have to know.
 - **Needed approvals are worked out, not stored.** Head and committee are always needed. Director is needed when any work's catalogue value is over €100,000. Alternative: store the list when the request is recorded. Rejected: it copies catalogue data, which `catalogue-integration` forbids.
 - **The existing decide endpoint takes an approver kind.** Add an optional `as` field (`head`, `committee`, `director`). Without it the endpoint acts as before for the head. This keeps the public API backwards compatible.
-- **Committee make-up is checked when a mark is set.** Count members by role before saving the mark. Alternative: a separate committee table. Rejected: more code for three people.
 
 ## Risks / Trade-offs
 
