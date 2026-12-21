@@ -6,10 +6,10 @@ Borrowing institutions need a controlled process for requesting artworks, and th
 
 ## What Changes
 
-- Add loan requests with borrower eligibility and requested artwork details.
 - Add registrar review that considers museum policy, borrower expertise, feasibility, exhibition conflicts, and artwork condition.
 - Add a head-of-registrar approval step involving director and specialist input.
 - Move approved requests into loan-document preparation.
+- Allow registrar staff to register loan requests received by email, including borrowing institution and requested artwork details.
 
 ## Capabilities
 

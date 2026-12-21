@@ -1,22 +1,33 @@
 # Tasks
 
-## 1. Request Persistence and Eligibility
+## 1. Loan Request Registration
 
-- [ ] 1.1 Create loan-request and institution data structures with status and requested-loan fields; verify focused tests enforce eligible institution types and required request fields.
-- [ ] 1.2 Implement loan-request submission and ineligible-request rejection; verify eligible requests enter pending review and invalid submissions return clear field or eligibility errors.
+- [ ] 1.1 Define borrowing institution and loan-request data structures.
+- [ ] 1.2 Implement loan-request registration by registrar staff.
+- [ ] 1.3 Implement borrowing institution eligibility validation.
+- [ ] 1.4 Verify request registration and incomplete-information handling.
 
 ## 2. Registrar Review
 
-- [ ] 2.1 Implement registrar review persistence for policy, expertise, feasibility, exhibition conflicts, and artwork condition; verify incomplete reviews cannot complete.
-- [ ] 2.2 Implement the pending-review-to-final-approval transition; verify only registrar staff can complete review and the request advances with an immutable review record.
+- [ ] 2.1 Implement registrar review records and recommendations.
+- [ ] 2.2 Record museum policy, borrower expertise, feasibility, exhibition conflicts, and artwork condition findings.
+- [ ] 2.3 Verify the handling of outstanding approval conditions.
 
-## 3. Final Approval and Preparation
+## 3. Consultation and Approval
 
-- [ ] 3.1 Implement director consultation and curator/conservator input records for final approval; verify approval is rejected until all required consultation and input are present.
-- [ ] 3.2 Implement head-of-registrar approval and decline decisions; verify role restrictions and retained approver/outcome records.
-- [ ] 3.3 Implement approved-only transition to loan-document preparation; verify pending and declined requests cannot enter preparation.
+- [ ] 3.1 Implement director consultation and specialist input records.
+- [ ] 3.2 Implement final approval and rejection workflows.
+- [ ] 3.3 Restrict final approval to the head of the registrar's office.
+- [ ] 3.4 Verify eligible, ineligible, and unauthorized approval scenarios.
 
-## 4. Integration and Verification
+## 4. Notifications and Preparation
 
-- [ ] 4.1 Add end-to-end tests for eligible submission, registrar review, final approval, and preparation; verify the complete successful lifecycle and invalid transition attempts.
-- [ ] 4.2 Document the loan-request workflow and role responsibilities; verify the documentation matches the implemented statuses and approval gates.
+- [ ] 4.1 Implement approval notification records.
+- [ ] 4.2 Implement loan-document preparation initiation.
+- [ ] 4.3 Prevent preparation of unapproved loan requests.
+
+## 5. Integration and Verification
+
+- [ ] 5.1 Verify the complete loan-request lifecycle.
+- [ ] 5.2 Verify consistency with existing artwork and loan-history specifications.
+- [ ] 5.3 Document request management and approval responsibilities.

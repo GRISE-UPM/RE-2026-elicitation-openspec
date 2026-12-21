@@ -1,60 +1,67 @@
+
 # Design
 
 ## Context
 
-The change adds a structured loan-request lifecycle to the museum's existing artwork and loan-management domain. The proposal and capability delta define eligibility, review, approval, and preparation behavior. Existing artwork records and loan history remain the source of artwork identity and loan context.
+This change introduces a structured artwork loan-request workflow based on requests received by the registrar's office through email. Existing artwork records and loan history provide the context for managing loan requests.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Represent the complete request lifecycle and preserve review and decision evidence.
-- Enforce eligible borrower types and role-based workflow transitions.
-- Make approval contingent on the required director and specialist input.
-- Transition approved requests to loan-document preparation without skipping review.
+
+- Register and maintain artwork loan requests.
+- Enforce borrowing institution eligibility.
+- Preserve registrar review findings and recommendations.
+- Record director consultation and specialist input.
+- Restrict final approval to the head of the registrar's office.
+- Record approval notifications and initiate loan-document preparation.
 
 **Non-Goals:**
-- Creating loan agreements or shipping documentation beyond initiating preparation.
-- Automated assessment of artwork condition or conflict data.
-- External institution-directory integration.
-- Changing the existing artwork-location or loan-history behavior.
+
+- External borrower accounts or a public submission portal.
+- Automatic email processing or delivery.
+- Automated artwork condition assessment.
+- Insurance and transportation management.
+- Detailed loan agreement generation and condition report management.
 
 ## Decisions
 
-### Model the request with explicit statuses
-A loan request will have a controlled status such as pending review, pending approval, approved, or declined. Valid transitions will be enforced, and every status-changing operation will record the acting role and decision time.
+### Represent requests using controlled statuses
 
-Alternatives considered:
-- Status derived from separate review and approval records: rejected because it can leave ambiguous lifecycle state.
-- Free-text request state: rejected because it cannot enforce preparation eligibility.
+Loan requests will use identifiable workflow states, including pending review, pending approval, approved, and declined.
 
-### Store review and approval evidence separately from request data
-The request stores institutional and requested-loan details. A registrar review stores policy, expertise, feasibility, exhibition, and condition findings. An approval record stores the approver, director consultation, curator and conservator input, and final outcome.
+Preparation will only be initiated for approved requests.
 
-Alternatives considered:
-- A single free-text review field: rejected because required factors could be omitted.
-- Overwriting the request with final notes: rejected because it would discard the review trail.
+### Maintain review and decision records
 
-### Apply role gates at workflow operations
-Registrar staff may submit review recommendations, while only the head of the registrar's office may make final approval decisions. Preparation may only begin for approved requests.
+The system will maintain separate request, review, consultation, and decision information associated with each loan request.
 
-Alternatives considered:
-- UI-only permissions: rejected because backend workflow enforcement is required.
-- Permit the registrar to approve: rejected because it conflicts with the final-approval responsibility.
+Approval authority will be restricted to the head of the registrar's office.
 
-### Use immutable lifecycle records
-Submitted reviews and decisions will be retained as records rather than overwritten. Corrections, if allowed later, will create a new record or follow an explicit superseding action rather than deleting history.
+### Record consultation and notifications
 
-Alternatives considered:
-- Editable review and decision rows: rejected because it weakens auditability.
-- Deleting superseded records: rejected because the museum would lose the history of the decision process.
+Director consultation, curator and conservator input, and approval notifications will be associated with the relevant loan request.
+
+The precise circumstances requiring additional consultation or approval remain subject to clarification.
 
 ## Risks / Trade-offs
 
-- **Institution type is missing or ambiguous** → Require a defined borrower type and reject unsupported values.
-- **Director or specialist input arrives outside the system** → Capture the consultation/input status and identifying notes during approval.
-- **Museum policies change during review** → Retain the policy context used for the recorded review.
-- **Artwork condition or exhibition conflicts change before approval** → Require the registrar to review current information before advancing the request.
+- Institution eligibility information may be incomplete.
+- Museum policies and approval conditions may change.
+- Artwork availability and condition may change during review.
+- Detailed user permissions have not yet been established.
 
 ## Migration Plan
 
-Introduce the loan-request, review, decision, and preparation entities before exposing the workflow. No existing loan data migration is required by the request. Existing loan-history records remain unchanged and are not backfilled as requests.
+Introduce structures for loan requests, reviews, consultations, decisions, and preparation status.
+
+Migration of existing artwork and loan records from spreadsheets will be addressed separately.
+
+## Open Questions
+
+- Which additional fields must be recorded for a loan request?
+- Is consultation with the director mandatory for every loan?
+- Under which circumstances is curator or conservator approval required?
+- What is the maximum permitted request-processing time?
+- Should approval notifications eventually be sent automatically?
+- How should incomplete loan requests be handled?
