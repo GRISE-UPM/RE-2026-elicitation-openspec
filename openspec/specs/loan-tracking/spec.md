@@ -7,13 +7,19 @@ Lets the registrar's office see, at any time, the state of each loan and where e
 ## Requirements
 
 ### Requirement: Current state of each loan
-The system SHALL show each loan's current state: pending a decision, approved, rejected, out on loan or returned. A loan SHALL be out on loan once any of its works has left, and returned once all of them are back.
+The system SHALL show each loan's current state: pending a decision, approved, rejected, out on loan or returned. A loan SHALL be approved once every approval it needs is given. A loan SHALL be out on loan once any of its works has left, and returned once all of them are back.
 
 #### Scenario: Approved loan
-- **GIVEN** a loan request the head of the registrar's office has approved
+- **GIVEN** a loan request that has every approval it needs
 - **AND** none of its works has left
 - **WHEN** a user looks at the loan
 - **THEN** the system shows it as approved
+
+#### Scenario: Approved by the head only
+- **GIVEN** a loan request the head of the registrar's office has approved
+- **AND** the committee has not yet decided
+- **WHEN** a user looks at the loan
+- **THEN** the system shows it as pending a decision
 
 #### Scenario: One of two works has left
 - **GIVEN** an approved loan of two works
