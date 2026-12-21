@@ -7,12 +7,12 @@ Records how and when each loan travels: an approved fine-art carrier, a courier 
 ## ADDED Requirements
 
 ### Requirement: List of approved carriers
-The system SHALL keep the museum's list of approved fine-art carriers. Registrar's office staff SHALL be able to add a carrier to the list or remove one.
+The system SHALL keep the museum's list of approved fine-art carriers.
 
-#### Scenario: Staff add a carrier
-- **GIVEN** a carrier that is not on the list
-- **WHEN** registrar's office staff add it
-- **THEN** the system shows it on the list of approved carriers
+#### Scenario: Staff look at the list
+- **GIVEN** two approved fine-art carriers on the list
+- **WHEN** registrar's office staff open the list
+- **THEN** the system shows both carriers
 
 ### Requirement: Carrier chosen from the list
 The system SHALL let registrar's office staff choose the carrier of an approved loan from the list of approved carriers. It SHALL refuse any other carrier and say why. A loan's works SHALL NOT leave until the loan has a carrier.
@@ -35,21 +35,15 @@ The system SHALL let registrar's office staff choose the carrier of an approved 
 - **AND** says that the loan needs a carrier first
 
 ### Requirement: Shipment and return dates
-The system SHALL let registrar's office staff record the shipment date of an approved loan. The shipment date SHALL be before the exhibition opens. The system SHALL show each loan's shipment date and return date.
+The system SHALL let registrar's office staff record the shipment date of an approved loan. The system SHALL show each loan's shipment date and return date.
 
 #### Scenario: Shipment date recorded
 - **GIVEN** an approved loan for an exhibition opening on 1 March, returning on 1 June
 - **WHEN** staff record a shipment date of 15 February
 - **THEN** the system shows the loan shipping on 15 February and returning on 1 June
 
-#### Scenario: Shipment after the opening
-- **GIVEN** an approved loan for an exhibition opening on 1 March
-- **WHEN** staff record a shipment date of 2 March
-- **THEN** the system refuses
-- **AND** says that the shipment date must be before the opening
-
 ### Requirement: Courier for works over €100,000
-The system SHALL let registrar's office staff name a museum user as the courier of a work on an approved loan. A work worth more than €100,000 SHALL NOT leave without a courier. The system SHALL take each work's value from the collections catalogue.
+The system SHALL let registrar's office staff name a museum user as the courier of a work on an approved loan. A work worth more than €100,000 SHALL NOT leave without a courier.
 
 #### Scenario: Valuable work without a courier
 - **GIVEN** a work worth €150,000 on an approved loan, ready to leave but with no courier

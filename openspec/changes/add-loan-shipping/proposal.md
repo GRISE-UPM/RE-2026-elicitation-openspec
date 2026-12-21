@@ -23,7 +23,7 @@ None. The return date already recorded with each request (`loan-requests`) stays
 
 ## Impact
 
-- Uses each work's value from the collections catalogue, as `update-loan-approval` and `add-loan-insurance-and-fees` do.
+- Needs each work's value, as `update-loan-approval` and `add-loan-insurance-and-fees` do.
 - The courier is a museum user (`users`).
 - Transport costs stay in `loan-fees` (`add-loan-insurance-and-fees`), paid by the museum.
 - Open questions, such as who keeps the carrier list and whether the shipment date is planned or actual, are in `openspec/questions-interview-2.md`.

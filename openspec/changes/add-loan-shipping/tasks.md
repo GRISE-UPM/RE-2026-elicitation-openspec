@@ -2,12 +2,12 @@
 
 ## 1. Carriers
 
-- [ ] 1.1 Let registrar's office staff add and remove approved carriers; test that an added carrier is listed and a removed one is not
+- [ ] 1.1 Keep the list of approved carriers; test that the list shows them
 - [ ] 1.2 Let staff choose a loan's carrier from the list; test that a carrier not on the list is refused with a reason
 
 ## 2. Shipment dates
 
-- [ ] 2.1 Let staff record a loan's shipment date and show it with the return date; test that a date after the opening is refused
+- [ ] 2.1 Let staff record a loan's shipment date and show it with the return date; test that both dates are shown
 
 ## 3. Couriers and crates
 
