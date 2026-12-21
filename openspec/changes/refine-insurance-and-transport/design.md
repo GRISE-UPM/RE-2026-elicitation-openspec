@@ -2,55 +2,101 @@
 
 ## Context
 
-This refinement modifies `loan-transport-preparation` for approved artwork loans. Existing dispatch, exemption, certificate-deadline, and regional authorization behavior remains part of the capability.
+This change refines the existing loan-transport-preparation capability using information obtained during the second client interview.
+
+Existing requirements concerning insurance exemptions, coverage before transportation, insurance certificate deadlines, and regional heritage authorization remain applicable.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Restrict carrier selection to the museum's approved fine-art list.
-- Record separate crating and courier requirements by artwork value.
-- Record loan-specific insurance policies and declared-value coverage.
-- Validate the museum beneficiary, coverage period, and exclusions.
-- Preserve the below-EUR-10,000 exemption and one-week post-arrival certificate deadline.
+
+- Restrict carrier selection to approved fine-art carriers.
+- Maintain individual crate assignments for transported artworks.
+- Apply confirmed artwork-value thresholds for packaging and courier requirements.
+- Record borrower-declared artwork values.
+- Maintain individual insurance policies for insured loans.
+- Record insured amounts, beneficiary information, coverage periods, and exclusions.
+- Record transportation expenses covered by the museum.
+- Preserve existing insurance preparation requirements.
 
 **Non-Goals:**
-- Resolve who ultimately pays insurance or transportation costs.
-- Resolve the partial contradiction in insurance responsibility.
-- Define consequences of missing insurance certificates beyond existing follow-up behavior.
-- Integrate external carrier, provider, or policy systems.
+
+- Integrate external insurance or transportation providers.
+- Automatically determine or independently verify artwork valuations.
+- Execute insurance payments or transportation payments.
+- Resolve contradictory or incomplete insurance responsibilities without stakeholder clarification.
+- Define new consequences for missing insurance certificates.
 
 ## Decisions
 
-### Store transport preparation as loan-specific records
-The transport record will hold the selected carrier, crate assignment, climate-control requirement, courier requirement, and policy reference. Each artwork in a loan will have its own crate record.
+### Maintain approved carrier information
 
-Alternatives considered:
-- One shared crate field for multiple artworks: rejected because each artwork travels in its own crate.
-- Infer transport requirements from a loan total: rejected because crate and courier thresholds apply to individual artwork values.
+Transportation arrangements will reference a carrier from the museum's approved fine-art carrier list.
 
-### Store individual insurance policy evidence
-An insured loan will reference one policy associated with that loan. The policy record will retain borrower-declared value, insured amount, museum beneficiary status, coverage start/end milestones, and exclusions.
+The organization and maintenance responsibilities for this list require further clarification.
 
-Alternatives considered:
-- Reuse policy records across loans: rejected because each insured loan has its own policy.
-- Store only a policy number: rejected because beneficiary, declared value, coverage period, and exclusions are preparation evidence.
+### Maintain artwork-specific transportation requirements
 
-### Preserve existing cost responsibility as unresolved
-The museum-stated coverage of insurance and transportation costs will be retained as a known statement. Contradictory responsibility findings will remain open policy questions rather than selecting a payer.
+Each artwork will have its own crate assignment.
 
-Alternatives considered:
-- Mark the museum as definitively responsible: rejected because responsibilities remain partially contradictory.
-- Mark the borrower as responsible: rejected because that conflicts with the museum's stated cost responsibility.
+Custom climate-controlled crates will only be permitted for artworks valued above EUR 200,000.
+
+Artworks valued above EUR 100,000 will require a museum courier assignment.
+
+These thresholds apply to individual artwork values rather than the combined value of an entire loan.
+
+### Maintain borrower-declared artwork values
+
+The value declared by the borrower will be recorded in association with the artwork loan.
+
+For insured artworks, the insured amount must correspond to this declared value.
+
+The procedure for verifying declared values remains unresolved.
+
+### Maintain individual insurance policies
+
+Each insured loan will have a separate insurance policy.
+
+Insurance information will include the provider, insured amount, beneficiary, coverage period, and exclusions.
+
+The museum must be identified as the beneficiary on the insurance certificate.
+
+### Record insurance coverage milestones
+
+The required coverage period begins when the artwork leaves the museum gallery and continues until the artwork is back on display at the museum.
+
+Physical return alone does not establish that the required insurance coverage period has ended.
+
+### Record transportation costs and clarify insurance responsibility
+
+Transportation costs will be recorded as expenses covered by the museum.
+
+The client also stated that the museum covers insurance, while the borrower's insurer pays for restoration of damaged artwork.
+
+The responsibilities for arranging insurance, paying premiums, and paying restoration costs require further clarification.
 
 ## Risks / Trade-offs
 
-- **Value threshold boundaries may be ambiguous** → Implement strictly above EUR 100,000 and EUR 200,000 for the stated triggers while retaining value for later policy review.
-- **Coverage should end at back-on-display rather than a fixed date** → Store both departure and return/display milestones and calculate the coverage period from them.
-- **Insurance cost responsibility is contradictory** → Record the unresolved conflict and defer cost assignment.
-- **Approved carrier list is maintained outside the system** → Store and validate against a museum-maintained approved list.
+- Artwork values may be incomplete or inaccurate.
+- Approved carrier information may change over time.
+- Packaging and courier requirements depend on accurate individual artwork values.
+- Insurance responsibility remains partially unresolved.
+- The artwork's physical return and return-to-display dates may differ.
+- Existing insurance requirements must remain consistent with the new policy information.
 
 ## Open Questions
 
-- Who is responsible for insurance premiums and transportation costs where the existing museum and insurance statements conflict?
-- Are insurance responsibilities shared or fully borne by the museum in every insured loan?
-- Does the below-EUR-10,000 exemption apply strictly below EUR 10,000, while the exact threshold at EUR 10,000 remains unresolved?
+- Must every artwork valued above EUR 200,000 use a custom climate-controlled crate?
+- Who verifies the artwork value declared by the borrower?
+- Who maintains the museum's approved fine-art carrier list?
+- Who assigns the museum courier, and what are the courier's responsibilities?
+- Who arranges the insurance policy and pays the insurance premiums?
+- How are insurance responsibilities divided between the museum, borrower, and insurance provider?
+- Is insurance mandatory for artworks valued at exactly EUR 10,000?
+- How should insurance coverage be handled when the return-to-display date changes?
+
+## Migration Plan
+
+Extend the existing transportation and insurance records to support approved carriers, crate assignments, courier assignments, declared values, insurance policies, coverage milestones, exclusions, and transportation costs.
+
+Preserve existing loan preparation records and their associated insurance and regional authorization information.
