@@ -67,6 +67,11 @@ Each question says the change it comes from and what the specs assume now.
 
 ## Loan approval
 
+- [ ] Who gives the final approval of a loan?
+  - From: `update-loan-approval`. Contradiction in interview 2: Elena said the curators decide, then that the loans committee approves every loan, and several times that she, the head of the registrar's office, approves every loan. Assumed: the head and the committee, plus the director above €100,000.
+- [ ] Where is each work's value kept? In the collections catalogue?
+  - From: `update-loan-approval`, `add-loan-insurance-and-fees`, `add-loan-shipping`. Assumed: each work has a recorded value.
+
 - [ ] How does the committee reach its decision: must all three agree, or is a majority enough? Who writes the decision down?
   - From: `update-loan-approval`. Assumed: the committee decides as one; any one member records its decision.
 - [ ] The committee meets once a month, but a request may arrive only thirty days before the opening. What if the meeting comes too late?
@@ -83,6 +88,9 @@ Each question says the change it comes from and what the specs assume now.
   - From: `update-loan-approval`. Assumed: no; they stay approved.
 
 ## Insurance and fees
+
+- [ ] Who pays for restoring a damaged work: the borrower's insurer or your museum's insurance?
+  - From: `update-loan-documents-and-damage`, `add-loan-insurance-and-fees`. Contradiction in interview 2: Elena said the borrower's insurer pays, and also that the museum pays the insurance. Assumed: not in the specs.
 
 - [ ] How much is the handling fee? Is it the same for every loan, or does it depend on the number or value of the works? Who sets it?
   - From: `add-loan-insurance-and-fees`. Assumed: staff enter the amount for each loan.
@@ -121,7 +129,7 @@ Each question says the change it comes from and what the specs assume now.
 ## Extensions
 
 - [ ] Can a borrower ask for an extension after the return date has passed?
-  - From: `add-loan-extensions`. In interview 1 Elena said yes, then no, then said thirty days before the return date. Assumed: at least thirty days before.
+  - From: `add-loan-extensions`. In interview 1 Elena said yes, then no, then said thirty days before the return date. In interview 2 she said about eight times that a borrower can ask even after the return date, and three times that it must be at least thirty days before. Assumed: at least thirty days before.
 - [ ] Can a borrower ask for an extension while the works are already at their exhibition?
   - From: `add-loan-extensions`. Assumed: yes, before or after the works leave.
 
