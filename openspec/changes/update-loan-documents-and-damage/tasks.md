@@ -7,11 +7,8 @@
 
 ## 2. Changing documents
 
-- [ ] 2.1 Let the head upload a new version of a document and keep the old ones; test that the page shows the new version and the old one is kept
-- [ ] 2.2 Refuse changes by anyone else; test a staff member is refused with a reason
-- [ ] 2.3 Let the head change a condition report; test that the conservator's check uses the latest version
+- [ ] 2.1 Let the head change a document; test that the page shows the changed document and who changed it
 
 ## 3. Restoration
 
-- [ ] 3.1 Show a work as awaiting restoration after a damage report or new damage on return; test both cases
-- [ ] 3.2 Let only the conservator record a restoration; test that it clears the state and that a curator is refused
+- [ ] 3.1 Let only the conservator record the restoration of a damaged work; test that it is recorded and that a curator is refused

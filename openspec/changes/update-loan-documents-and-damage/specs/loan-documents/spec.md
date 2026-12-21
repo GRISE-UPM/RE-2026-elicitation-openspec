@@ -33,19 +33,11 @@ The system SHALL show every signed-in user, on a loan's page, the documents atta
 ## ADDED Requirements
 
 ### Requirement: Head of the registrar's office changes a document
-The system SHALL let the head of the registrar's office change a loan's document by uploading a new version. The loan's page SHALL show the latest version. The system SHALL keep the earlier versions and record who changed the document and when.
+The system SHALL let the head of the registrar's office change a loan's document. The loan's page SHALL show the changed document. The system SHALL record who changed it and when.
 
 #### Scenario: Head replaces the loan agreement
 - **GIVEN** a loan with a loan agreement
 - **WHEN** the head of the registrar's office uploads a corrected agreement
 - **THEN** the loan's page shows the corrected agreement
-- **AND** the system keeps the earlier one and records the change
+- **AND** the system records who changed it and when
 
-### Requirement: No one else changes a document
-The system SHALL NOT let anyone other than the head of the registrar's office change a document, and SHALL say why.
-
-#### Scenario: Staff member tries to change a document
-- **GIVEN** a loan with a loan agreement
-- **WHEN** a registrar's office staff member tries to upload a new version
-- **THEN** the system refuses
-- **AND** says that only the head of the registrar's office can change a document
