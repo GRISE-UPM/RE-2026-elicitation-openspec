@@ -8,7 +8,7 @@ The museum needs a reliable digital record of each artwork so staff can identify
 
 - Add digital artwork records with barcode number, title, artist, and acquisition date.
 - Add a current-location view and a process for recording location changes when artwork is shipped or returned.
-- Retain an auditable history of each artwork's loan movements.
+- Retain the history of every artwork loan, including the borrowing institution, loan period, and recorded shipment and return events.
 
 ## Capabilities
 

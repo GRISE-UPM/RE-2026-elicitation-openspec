@@ -2,51 +2,62 @@
 
 ## Context
 
-This is a greenfield museum management change. See `proposal.md` for the business motivation and `specs/` for the required artwork, location, and loan-history behavior. No existing implementation or data model is present.
+This is a greenfield museum management change covering digital artwork records, location tracking, and loan history. Existing museum records are maintained using paper files and spreadsheets.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Persist uniquely identified artwork records.
-- Make the current location directly available to staff.
-- Preserve shipment and return events as append-only history.
-- Keep location updates atomic with history creation.
+
+- Maintain digital artwork records and their identifying information.
+- Make the latest recorded artwork location available to authorized users.
+- Distinguish artwork in transit from artwork confirmed to have arrived.
+- Preserve loan records and movement history.
+- Keep location updates consistent with movement history.
 
 **Non-Goals:**
-- Loan agreement workflow and contract management.
-- External museum directory integration.
+
+- Loan approval and agreement workflows.
+- Insurance and transportation arrangements.
 - Physical barcode printing or scanning hardware.
+- Implementation of spreadsheet migration within this change.
 
 ## Decisions
 
-### Store artwork and movement data in separate persistent entities
-Each artwork record will hold its barcode, title, artist, acquisition date, and current location. Each shipment or return will create a movement event linked to the artwork.
+### Separate artwork, loan, and movement records
 
-Alternatives considered:
-- Store only a textual current location: rejected because it would lose loan history.
-- Store the complete history only and derive the location: rejected because staff needs a fast, explicit current-location view.
+Artwork records will contain the barcode number, title, artist, acquisition date, and current location or movement status.
 
-### Add movements through one atomic operation
-Recording a shipment or return will create the movement event and update the artwork's current location in the same successful transaction. A failed update will leave both values unchanged.
+Loan records will retain the borrowing institution and loan period. Movement events will be associated with the relevant artwork and loan.
 
-Alternatives considered:
-- Update the location first and append history later: rejected because partial failures could create inaccurate records.
-- Require a separate history-creation command: rejected because it would allow the current location and history to diverge.
+Internal record identifiers will distinguish individual artwork records without assuming barcode uniqueness.
 
-### Use immutable, timestamped movement events
-Movement events will retain event type, destination or receiving location, effective date, and creation metadata. Once appended, events will not be modified or deleted through normal user workflows.
+### Record location changes consistently
 
-Alternatives considered:
-- Editable event records: rejected because it weakens the audit history.
-- Text-only log entries: rejected because structured fields are needed for lookup and chronological views.
+Shipment events will record the in-transit status and intended destination. Arrival events will update the location to the confirmed destination. Return events will record the receiving location.
+
+Location updates and corresponding movement events should be stored atomically.
+
+### Preserve historical information
+
+Movement events will retain their event type, relevant location, and effective date. Recording a new movement will not overwrite previous loan or movement records.
 
 ## Risks / Trade-offs
 
-- **Concurrent location updates** → Serialize updates for the same artwork or use a concurrency guard so the latest event and current location remain consistent.
-- **Initial location is unspecified for newly registered artwork** → Define a valid default location or require it during creation; this implementation detail may be completed during application development.
-- **Acquisition date format ambiguity** → Store and display dates with an explicit museum-defined date format.
-- **Authorized-user rules are not yet defined** → The design assumes existing authentication and authorization infrastructure will provide museum-user permissions.
+- Concurrent location updates may cause inconsistent records.
+- Initial artwork locations may be unknown.
+- Existing spreadsheet records may contain incomplete or duplicate data.
+- Detailed role permissions have not yet been established.
 
 ## Migration Plan
 
-Create the artwork and movement-event persistence structures when the feature is deployed. The repository is greenfield, so no existing artwork data migration is required. Deploy the data structures before enabling the user workflows.
+This change establishes the structures required for artwork and movement records.
+
+Migration of existing artwork and loan records from spreadsheets will be addressed in a separate change.
+
+## Open Questions
+
+- Are artwork barcode numbers guaranteed to be unique across the museum's entire collection?
+- What initial location should be recorded when an artwork is registered?
+- Which museum roles are authorized to create and modify artwork records?
+- Who records and confirms artwork arrival at the borrowing institution?
+- How should incorrect historical movement records be corrected?
